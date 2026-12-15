@@ -32,4 +32,6 @@ public partial class UserMst
     public bool HandleUsers { get; set; }
 
     public bool ActiveStatus { get; set; }
+
+    public bool IsLogged { get; set; }
 }

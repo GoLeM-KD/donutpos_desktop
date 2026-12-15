@@ -13,5 +13,5 @@ public partial class ServerLoginDtl
 
     public string Address { get; set; } = null!;
 
-    public DateOnly ExpireAt { get; set; }
+    public DateTime ExpireAt { get; set; }
 }

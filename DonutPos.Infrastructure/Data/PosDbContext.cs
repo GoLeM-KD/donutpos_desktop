@@ -338,10 +338,13 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<ServerLoginDtl>(entity =>
         {
-            entity
-                .HasNoKey()
-                .ToTable("SERVER_LOGIN_DTL");
+            entity.HasKey(e => e.Jwt);
 
+            entity.ToTable("SERVER_LOGIN_DTL");
+
+            entity.Property(e => e.Jwt)
+                .HasMaxLength(2048)
+                .HasColumnName("jwt");
             entity.Property(e => e.Address)
                 .HasDefaultValue("No-Address")
                 .HasColumnType("text")
@@ -354,10 +357,9 @@ public partial class PosDbContext : DbContext
                 .HasDefaultValue("No-contact")
                 .HasColumnType("text")
                 .HasColumnName("contactNO");
-            entity.Property(e => e.ExpireAt).HasColumnName("expireAT");
-            entity.Property(e => e.Jwt)
-                .HasColumnType("text")
-                .HasColumnName("jwt");
+            entity.Property(e => e.ExpireAt)
+                .HasPrecision(3)
+                .HasColumnName("expireAT");
         });
 
         modelBuilder.Entity<SupCreditDtl>(entity =>
@@ -471,6 +473,7 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.Grn).HasColumnName("grn");
             entity.Property(e => e.HandleUsers).HasColumnName("handleUsers");
             entity.Property(e => e.Invo).HasColumnName("invo");
+            entity.Property(e => e.IsLogged).HasColumnName("isLogged");
             entity.Property(e => e.Password)
                 .HasColumnType("text")
                 .HasColumnName("password");
