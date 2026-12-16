@@ -7,6 +7,7 @@ using DonutPos.Infrastructure.Data;
 using DonutPos.Infrastructure.Entities;
 using DonutPos.Infrastructure.Models;
 using Microsoft.EntityFrameworkCore;
+using System.Diagnostics;
 
 namespace DonutPos.Infrastructure.Services;
 
@@ -151,8 +152,9 @@ public class CompanyLoginService : ICompanyLoginService
                 ErrorMessage = "Could not read the server response."
             };
         }
-        catch (Exception)
+        catch (Exception err)
         {
+            Debug.WriteLine($"COMPANY LOGIN ERROR (SERVICE)...:", err.ToString());
             return new CompanyLoginResult
             {
                 Success = false,

@@ -50,8 +50,12 @@ public partial class PosDbContext : DbContext
 
     public virtual DbSet<ZRepoSalesOfItem> ZRepoSalesOfItems { get; set; }
 
+    public DbSet<CompanyLoginStatus> CompanyLoginStatuses { get; set; }
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.Entity<CompanyLoginStatus>().HasNoKey();
+
         modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
         modelBuilder.Entity<CusCreditDtl>(entity =>
