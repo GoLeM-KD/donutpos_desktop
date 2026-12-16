@@ -10,6 +10,8 @@
 
   <ItemGroup>
     <None Remove="appsettings.json" />
+    <None Remove="logo.png" />
+    <None Remove="sideimage.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -37,6 +39,15 @@
   <ItemGroup>
     <ProjectReference Include="..\DonutPos.Application\DonutPos.Application.csproj" />
     <ProjectReference Include="..\DonutPos.Infrastructure\DonutPos.Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Images\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="logo.png" />
+    <Resource Include="sideimage.png" />
   </ItemGroup>
 
 </Project>
