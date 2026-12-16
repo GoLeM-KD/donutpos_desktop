@@ -1,21 +1,21 @@
-﻿using DonutPos.Infrastructure.Data;
+﻿
+using DonutPos.Application.Interfaces;
+using DonutPos.Infrastructure.Data;
+using DonutPos.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Windows;
-using DonutPos.Application.Interfaces;
-using DonutPos.Infrastructure.Services;
-using Microsoft.Extensions.DependencyInjection;
-using DonutPos.Application.Interfaces;
-using DonutPos.Infrastructure.Services;
 
 namespace DonutPos.Desktop
 {
     public partial class App : System.Windows.Application
     {
         private ServiceProvider? _serviceProvider;
+        private IServiceScope? _appScope;
 
-        protected override async  void OnStartup(StartupEventArgs e)
+        protected override async void OnStartup(StartupEventArgs e)
         {
             base.OnStartup(e);
 
@@ -26,12 +26,6 @@ namespace DonutPos.Desktop
 
             var services = new ServiceCollection();
 
-            services.AddHttpClient<ICompanyLoginService, CompanyLoginService>();
-
-            services.AddScoped<IUserLoginService, UserLoginService>();
-            
-        
-
             services.AddSingleton(configuration);
 
             services.AddDbContext<PosDbContext>(options =>
@@ -39,25 +33,72 @@ namespace DonutPos.Desktop
                     configuration.GetConnectionString("PosDatabase")
                 ));
 
+            services.AddHttpClient<ICompanyLoginService, CompanyLoginService>();
+
+            services.AddScoped<IUserLoginService, UserLoginService>();
+
+            services.AddScoped<IStartupAuthenticationService, StartupAuthenticationService>();
+
             services.AddTransient<CompanyLoginWindow>();
             services.AddTransient<UserLoginWindow>();
-            services.AddTransient<MainWindow>();
 
             _serviceProvider = services.BuildServiceProvider();
 
+            try
+            {
+                _appScope = _serviceProvider.CreateScope();
 
+                var startupAuth = _appScope.ServiceProvider
+                    .GetRequiredService<IStartupAuthenticationService>();
 
+                bool isCompanyValid =
+                    await startupAuth.HasValidCompanyLoginAsync();
 
-            var companyLoginWindow =
-            _serviceProvider.GetRequiredService<CompanyLoginWindow>();
+                if (isCompanyValid)
+                {
+                    OpenUserLogin();
+                }
+                else
+                {
+                    OpenCompanyLogin();
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(
+                    $"Unable to start DonutPos.\n\n{ex.Message}",
+                    "Startup Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error
+                );
 
-            companyLoginWindow.Show();
+                Shutdown();
+            }
+        }
 
+        private void OpenCompanyLogin()
+        {
+            var window = _appScope!.ServiceProvider
+                .GetRequiredService<CompanyLoginWindow>();
+
+            MainWindow = window;
+            window.Show();
+        }
+
+        private void OpenUserLogin()
+        {
+            var window = _appScope!.ServiceProvider
+                .GetRequiredService<UserLoginWindow>();
+
+            MainWindow = window;
+            window.Show();
         }
 
         protected override void OnExit(ExitEventArgs e)
         {
+            _appScope?.Dispose();
             _serviceProvider?.Dispose();
+
             base.OnExit(e);
         }
     }
