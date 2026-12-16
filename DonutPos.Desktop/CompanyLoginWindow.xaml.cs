@@ -7,11 +7,13 @@ namespace DonutPos.Desktop;
 public partial class CompanyLoginWindow : Window
 {
     private readonly ICompanyLoginService _companyLoginService;
-
-    public CompanyLoginWindow(ICompanyLoginService companyLoginService)
+    private readonly UserLoginWindow _userLoginWindow;
+    public CompanyLoginWindow(ICompanyLoginService companyLoginService, UserLoginWindow userLoginWindow)
     {
         InitializeComponent();
         _companyLoginService = companyLoginService;
+        _userLoginWindow = userLoginWindow;
+
     }
 
     private async void LoginButton_Click(object sender, RoutedEventArgs e)
@@ -47,6 +49,9 @@ public partial class CompanyLoginWindow : Window
                     "Company Login Successful",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
+
+                _userLoginWindow.Show();
+                Close();
             }
             else
             {

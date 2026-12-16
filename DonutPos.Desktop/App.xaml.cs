@@ -6,7 +6,8 @@ using System.Windows;
 using DonutPos.Application.Interfaces;
 using DonutPos.Infrastructure.Services;
 using Microsoft.Extensions.DependencyInjection;
-
+using DonutPos.Application.Interfaces;
+using DonutPos.Infrastructure.Services;
 
 namespace DonutPos.Desktop
 {
@@ -26,8 +27,10 @@ namespace DonutPos.Desktop
             var services = new ServiceCollection();
 
             services.AddHttpClient<ICompanyLoginService, CompanyLoginService>();
+
+            services.AddScoped<IUserLoginService, UserLoginService>();
             
-            services.AddTransient<CompanyLoginWindow>();
+        
 
             services.AddSingleton(configuration);
 
@@ -36,6 +39,8 @@ namespace DonutPos.Desktop
                     configuration.GetConnectionString("PosDatabase")
                 ));
 
+            services.AddTransient<CompanyLoginWindow>();
+            services.AddTransient<UserLoginWindow>();
             services.AddTransient<MainWindow>();
 
             _serviceProvider = services.BuildServiceProvider();
