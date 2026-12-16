@@ -1,5 +1,4 @@
-﻿
-using DonutPos.Application.Interfaces;
+﻿using DonutPos.Application.Interfaces;
 using DonutPos.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
 
@@ -14,28 +13,28 @@ namespace DonutPos.Infrastructure.Services
             _db = db;
         }
 
-
         public async Task<bool> HasValidCompanyLoginAsync()
         {
-            var companyRecords = await _db.ServerLoginDtls.ToListAsync();
+            var companyRecords = await _db.CompanyLoginStatuses
+                .FromSqlRaw(@"
+                    SELECT 
+                        CASE
+                            WHEN (
+                                GETUTCDATE() AT TIME ZONE 'UTC'
+                                AT TIME ZONE 'Sri Lanka Standard Time'
+                            ) >= expireAT
+                            THEN 1
+                            ELSE 0
+                        END AS isExpired
+                    FROM SERVER_LOGIN_DTL
+                ")
+                .ToListAsync();
 
             if (!companyRecords.Any())
-            {
-                await ResetAllUsersLoginStatusAsync();
                 return false;
-            }
 
-            var companyLogin = companyRecords.First();
-
-            DateOnly expiryDate =
-                DateOnly.FromDateTime(companyLogin.ExpireAt);
-
-            DateOnly today =
-                DateOnly.FromDateTime(DateTime.UtcNow);
-
-            if (expiryDate < today)
+            if (companyRecords.First().IsExpired == 1)
             {
-                _db.ServerLoginDtls.RemoveRange(companyRecords);
 
                 await ResetAllUsersLoginStatusAsync();
 
@@ -47,8 +46,6 @@ namespace DonutPos.Infrastructure.Services
             return true;
         }
 
-
-
         private async Task ResetAllUsersLoginStatusAsync()
         {
             var users = await _db.UserMsts.ToListAsync();
@@ -57,11 +54,6 @@ namespace DonutPos.Infrastructure.Services
             {
                 user.IsLogged = false;
             }
-
-            await _db.SaveChangesAsync();
         }
-
-
-
     }
 }
