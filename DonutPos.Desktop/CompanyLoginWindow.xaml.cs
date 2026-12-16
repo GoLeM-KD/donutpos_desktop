@@ -1,7 +1,8 @@
 ﻿
 using DonutPos.Application.Interfaces;
 using System.Windows;
-
+using System.Windows;
+using System.Windows.Input;
 namespace DonutPos.Desktop;
 
 public partial class CompanyLoginWindow : Window
@@ -15,6 +16,18 @@ public partial class CompanyLoginWindow : Window
         _userLoginWindow = userLoginWindow;
 
     }
+
+
+
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ButtonState == MouseButtonState.Pressed)
+        {
+            this.DragMove();
+        }
+    }
+
+
 
     private async void LoginButton_Click(object sender, RoutedEventArgs e)
     {
@@ -68,5 +81,18 @@ public partial class CompanyLoginWindow : Window
             LoginButton.IsEnabled = true;
             LoginButton.Content = "Login";
         }
+    }
+
+   
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    {
+        this.Close();
+    }
+
+    private void MinimizeButton_Click(object sender, RoutedEventArgs e)
+    {
+        this.WindowState = WindowState.Minimized;
+
     }
 }
