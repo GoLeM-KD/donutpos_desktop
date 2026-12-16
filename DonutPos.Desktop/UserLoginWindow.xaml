@@ -1,0 +1,155 @@
+﻿<Window x:Class="DonutPos.Desktop.UserLoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="DonutPOS - Employee Login"
+        Width="1000"
+        Height="750"
+        MinWidth="360"
+        MinHeight="550"
+        WindowStartupLocation="CenterScreen"
+        Background="#FFFFFF"
+        ResizeMode="CanResize">
+
+    <Window.Resources>
+
+        <Style x:Key="InputStyle" TargetType="TextBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="PasswordStyle" TargetType="PasswordBox">
+            <Setter Property="Height" Value="46"/>
+            <Setter Property="FontSize" Value="15"/>
+            <Setter Property="Padding" Value="10"/>
+            <Setter Property="VerticalContentAlignment" Value="Center"/>
+            <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+    </Window.Resources>
+
+    <Grid>
+
+        <Border MaxWidth="460"
+                HorizontalAlignment="Stretch"
+                VerticalAlignment="Center"
+                Margin="24"
+                Padding="40"
+                Background="#F2E6CE"
+                CornerRadius="14">
+
+            <StackPanel>
+
+                <!-- Logo -->
+                <StackPanel HorizontalAlignment="Center"
+                            Margin="0,0,0,30">
+
+                    <TextBlock HorizontalAlignment="Center"
+                               FontSize="43"
+                               FontWeight="Bold">
+
+                        <Run Text="donut"
+                             Foreground="#9FA9F5"/>
+
+                        <Run Text="POS"
+                             Foreground="#171717"/>
+
+                    </TextBlock>
+
+                    <TextBlock Text="Point of Sale"
+                               FontSize="15"
+                               Foreground="#171717"
+                               HorizontalAlignment="Center"/>
+
+                </StackPanel>
+
+                <!-- Heading -->
+                <TextBlock
+                           FontSize="25"
+                           FontWeight="Bold"
+                           Foreground="#171717"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,8"><Run Language="en-gb" Text="User"/><Run Text=" Login"/></TextBlock>
+
+                <TextBlock Text="Sign in to access your workspace"
+                           FontSize="13"
+                           Foreground="#665D53"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,28"/>
+
+                <!-- Username -->
+                <TextBlock Text="Username"
+                           FontWeight="SemiBold"
+                           Foreground="#332A23"
+                           Margin="0,0,0,7"/>
+
+                <Border BorderBrush="#332A23"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Margin="0,0,0,20">
+
+                    <TextBox x:Name="UsernameTextBox"
+                             Style="{StaticResource InputStyle}"/>
+
+                </Border>
+
+                <!-- Password -->
+                <TextBlock Text="Password"
+                           FontWeight="SemiBold"
+                           Foreground="#332A23"
+                           Margin="0,0,0,7"/>
+
+                <Border BorderBrush="#332A23"
+                        BorderThickness="1"
+                        CornerRadius="6"
+                        Margin="0,0,0,26">
+
+                    <PasswordBox x:Name="PasswordInput"
+                                 Style="{StaticResource PasswordStyle}"/>
+
+                </Border>
+
+                <!-- Login button -->
+                <Button x:Name="LoginButton"
+                        Content="Login"
+                        Height="46"
+                        FontSize="16"
+                        FontWeight="SemiBold"
+                        Background="#9FA9F5"
+                        Foreground="#171717"
+                        BorderThickness="0"
+                        Cursor="Hand"
+                        Click="LoginButton_Click">
+
+                    <Button.Template>
+                        <ControlTemplate TargetType="Button">
+                            <Border Background="{TemplateBinding Background}"
+                                    CornerRadius="6">
+                                <ContentPresenter
+                                    HorizontalAlignment="Center"
+                                    VerticalAlignment="Center"/>
+                            </Border>
+                        </ControlTemplate>
+                    </Button.Template>
+
+                </Button>
+
+                <!-- Error message -->
+                <TextBlock x:Name="ErrorMessage"
+                           Foreground="#B3261E"
+                           FontSize="13"
+                           TextAlignment="Center"
+                           TextWrapping="Wrap"
+                           Margin="0,14,0,0"/>
+
+            </StackPanel>
+
+        </Border>
+
+    </Grid>
+
+</Window>
