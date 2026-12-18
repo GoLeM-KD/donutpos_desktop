@@ -34,4 +34,6 @@ public partial class UserMst
     public bool ActiveStatus { get; set; }
 
     public bool IsLogged { get; set; }
+
+    public bool ViewRepo { get; set; }
 }

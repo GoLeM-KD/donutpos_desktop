@@ -24,4 +24,6 @@ public partial class ItemMst
     public string CreatedBy { get; set; } = null!;
 
     public bool ActiveStatus { get; set; }
+
+    public string Category { get; set; } = null!;
 }
