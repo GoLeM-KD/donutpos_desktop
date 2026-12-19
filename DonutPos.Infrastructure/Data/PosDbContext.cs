@@ -5,12 +5,15 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DonutPos.Infrastructure.Data;
 
+
 public partial class PosDbContext : DbContext
 {
     public PosDbContext(DbContextOptions<PosDbContext> options)
         : base(options)
     {
     }
+
+    public virtual DbSet<CategoryMst> CategoryMsts { get; set; }
 
     public virtual DbSet<CusCreditDtl> CusCreditDtls { get; set; }
 
@@ -54,9 +57,39 @@ public partial class PosDbContext : DbContext
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+
         modelBuilder.Entity<CompanyLoginStatus>().HasNoKey();
 
         modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
+
+        modelBuilder.Entity<CategoryMst>(entity =>
+        {
+            entity.HasKey(e => e.CateId).HasName("PK__CATEGORY__A88B4DC494E7244D");
+
+            entity.ToTable("CATEGORY_MST");
+
+            entity.Property(e => e.CateId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("cateID");
+            entity.Property(e => e.CateDesc)
+                .HasDefaultValue("No Description")
+                .HasColumnType("text")
+                .HasColumnName("cateDesc");
+            entity.Property(e => e.CateName)
+                .HasMaxLength(255)
+                .HasColumnName("cateName");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("createdAT");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("createdBY");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("isActive");
+        });
 
         modelBuilder.Entity<CusCreditDtl>(entity =>
         {
@@ -315,6 +348,11 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.BuyPrice)
                 .HasColumnType("money")
                 .HasColumnName("buyPrice");
+            entity.Property(e => e.Category)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasDefaultValue("CAT00000")
+                .HasColumnName("category");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnName("createdAT");
@@ -489,6 +527,7 @@ public partial class PosDbContext : DbContext
                 .HasMaxLength(255)
                 .IsUnicode(false)
                 .HasColumnName("username");
+            entity.Property(e => e.ViewRepo).HasColumnName("viewRepo");
         });
 
         modelBuilder.Entity<Z>(entity =>
