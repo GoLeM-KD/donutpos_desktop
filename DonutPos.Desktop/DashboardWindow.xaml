@@ -1,5 +1,5 @@
-﻿<Window x:Class="DonutPos.Desktop.DashboardWindow"
-        xmlns:controls="clr-namespace:DonutPos.Desktop.Controls"
+﻿
+<Window x:Class="DonutPos.Desktop.DashboardWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
@@ -8,8 +8,27 @@
         mc:Ignorable="d"
         WindowStartupLocation="CenterScreen"
         WindowState="Maximized"
-        Title="DashboardWindow" Height="450" Width="800">
+        Title="DonutPOS"
+        Height="450"
+        Width="800">
+
     <Grid Background="#F8F5FB">
-        <ContentControl x:Name="TopBarHost"/>
+
+        <Grid.RowDefinitions>
+            <RowDefinition Height="76"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Top Bar -->
+        <ContentControl x:Name="TopBarHost"
+                        Grid.Row="0"/>
+
+        <!-- Dashboard Workspace -->
+        <Grid x:Name="Workspace"
+              Grid.Row="1"
+              Background="#F8F5FB">
+
+        </Grid>
+
     </Grid>
-</Window>
+    </Window>

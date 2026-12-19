@@ -6,6 +6,7 @@ using System.Windows;
 using System.Windows.Input;
 namespace DonutPos.Desktop;
 
+using DonutPos.Desktop.Views;
 public partial class UserLoginWindow : Window
 {
     private readonly IServiceProvider _serviceProvider;

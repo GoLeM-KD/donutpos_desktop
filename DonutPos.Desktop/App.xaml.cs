@@ -2,6 +2,7 @@
 using DonutPos.Application.Interfaces;
 using DonutPos.Application.Services;
 using DonutPos.Desktop.Controls;
+using DonutPos.Desktop.Views;
 using DonutPos.Infrastructure.Data;
 using DonutPos.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
@@ -44,6 +45,7 @@ namespace DonutPos.Desktop
             services.AddTransient<CompanyLoginWindow>();
             services.AddTransient<UserLoginWindow>();
             services.AddTransient<DashboardWindow>();
+            services.AddTransient<DashboardHome>();
             services.AddTransient<TopBar>();
 
             _serviceProvider = services.BuildServiceProvider();

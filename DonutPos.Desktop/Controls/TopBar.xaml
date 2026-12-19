@@ -62,7 +62,7 @@
                        VerticalAlignment="Center"/>
 
             <TextBlock Text="{Binding CurrentTime, FallbackValue='Time'}"
-                       FontSize="12"
+                       FontSize="14"
                        Foreground="#FF1D1D1D"
                        VerticalAlignment="Center"
                        Margin="16,0,0,0"/>
@@ -90,9 +90,9 @@
                     BorderThickness="1"
                     CornerRadius="50,50,50,50">
 
-                <Image Source="/Controls/usercion.png"
-                       Width="41"
-                       Height="41"
+                <Image Source="/Controls/R.png"
+                       Width="20"
+                       Height="20"
                        Stretch="Uniform"
                        HorizontalAlignment="Center"
                        VerticalAlignment="Center"/>
