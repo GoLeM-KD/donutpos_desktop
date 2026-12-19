@@ -1,18 +1,47 @@
 ﻿
 using DonutPos.Application.Interfaces;
+using DonutPos.Application.Services;
 using System.Windows;
-
+using System.Windows.Input;
 namespace DonutPos.Desktop;
 
 public partial class UserLoginWindow : Window
 {
     private readonly IUserLoginService _userLoginService;
-
-    public UserLoginWindow(IUserLoginService userLoginService)
+    private readonly CurrentUserService _currentUser;
+    private readonly CurrentCompanyService _currentCompany;
+    private readonly DashboardWindow _dashboardWindow;
+    public UserLoginWindow(IUserLoginService userLoginService, CurrentUserService currentUser, CurrentCompanyService currentCompany, DashboardWindow dashboardWindow)
     {
         InitializeComponent();
         _userLoginService = userLoginService;
+        _currentUser = currentUser;
+        _currentCompany = currentCompany;
+        DataContext = _currentCompany;
+
+        _dashboardWindow = dashboardWindow;
     }
+
+
+    private void TitleBar_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+    {
+        if (e.ChangedButton == MouseButton.Left)
+        {
+            DragMove();
+        }
+    }
+
+    private void MinimizeButton_Click(object sender, RoutedEventArgs e)
+    {
+        WindowState = WindowState.Minimized;
+    }
+
+    private void CloseButton_Click(object sender, RoutedEventArgs e)
+    {
+        Close();
+    }
+
+
 
     private async void LoginButton_Click(object sender, RoutedEventArgs e)
     {
@@ -39,11 +68,16 @@ public partial class UserLoginWindow : Window
 
             if (result.Success)
             {
+
+                _currentUser.SetCurrentUser(result);
                 MessageBox.Show(
                     $"Welcome, {result.Username}!",
                     "Login Successful",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
+
+                _dashboardWindow.Show();
+                this.Close();
 
             }
             else

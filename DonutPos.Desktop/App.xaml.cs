@@ -7,6 +7,7 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows;
+using DonutPos.Application.Services;
 
 namespace DonutPos.Desktop
 {
@@ -25,9 +26,9 @@ namespace DonutPos.Desktop
                 .Build();
 
             var services = new ServiceCollection();
-
+            services.AddSingleton<CurrentUserService>();
             services.AddSingleton(configuration);
-
+            services.AddSingleton<CurrentCompanyService>();
             services.AddDbContext<PosDbContext>(options =>
                 options.UseSqlServer(
                     configuration.GetConnectionString("PosDatabase")
@@ -41,6 +42,7 @@ namespace DonutPos.Desktop
 
             services.AddTransient<CompanyLoginWindow>();
             services.AddTransient<UserLoginWindow>();
+            services.AddTransient<DashboardWindow>();
 
             _serviceProvider = services.BuildServiceProvider();
 

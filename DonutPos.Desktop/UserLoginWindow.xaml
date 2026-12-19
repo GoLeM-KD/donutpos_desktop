@@ -2,154 +2,281 @@
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         Title="DonutPOS - Employee Login"
-        Width="1000"
-        Height="750"
-        MinWidth="360"
-        MinHeight="550"
+        Width="560"
+        Height="700"
         WindowStartupLocation="CenterScreen"
-        Background="#FFFFFF"
-        ResizeMode="CanResize">
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        ResizeMode="NoResize">
 
     <Window.Resources>
 
         <Style x:Key="InputStyle" TargetType="TextBox">
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#171717"/>
+            <Setter Property="CaretBrush" Value="#171717"/>
             <Setter Property="BorderThickness" Value="0"/>
         </Style>
 
         <Style x:Key="PasswordStyle" TargetType="PasswordBox">
-            <Setter Property="Height" Value="46"/>
-            <Setter Property="FontSize" Value="15"/>
-            <Setter Property="Padding" Value="10"/>
+            <Setter Property="Height" Value="44"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Padding" Value="12,0"/>
             <Setter Property="VerticalContentAlignment" Value="Center"/>
             <Setter Property="Background" Value="Transparent"/>
+            <Setter Property="Foreground" Value="#171717"/>
+            <Setter Property="CaretBrush" Value="#171717"/>
             <Setter Property="BorderThickness" Value="0"/>
+        </Style>
+
+        <Style x:Key="PlaceholderTextStyle" TargetType="TextBlock">
+            <Setter Property="Margin" Value="13,0"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="FontSize" Value="14"/>
+            <Setter Property="Foreground" Value="#8A8175"/>
+            <Setter Property="IsHitTestVisible" Value="False"/>
+            <Setter Property="Visibility" Value="Collapsed"/>
+        </Style>
+
+        <!-- Circular Window Control Button Style -->
+        <Style x:Key="WindowControlButtonStyle" TargetType="Button">
+            <Setter Property="Width" Value="30"/>
+            <Setter Property="Height" Value="30"/>
+            <Setter Property="BorderBrush" Value="#2B231D"/>
+            <Setter Property="BorderThickness" Value="1.3"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="CircleBorder"
+                                Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="{TemplateBinding BorderThickness}"
+                                CornerRadius="15">
+                            <ContentPresenter HorizontalAlignment="Center"
+                                              VerticalAlignment="Center"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="CircleBorder" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                            <Trigger Property="IsPressed" Value="True">
+                                <Setter TargetName="CircleBorder" Property="Opacity" Value="0.7"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
         </Style>
 
     </Window.Resources>
 
-    <Grid>
+    <!-- Outer Rounded Window Frame -->
+    <Border CornerRadius="18"
+            BorderBrush="#E2D5BE"
+            BorderThickness="1.5"
+            Background="#F2E6CE"
+            ClipToBounds="True">
 
-        <Border MaxWidth="460"
-                HorizontalAlignment="Stretch"
-                VerticalAlignment="Center"
-                Margin="24"
-                Padding="40"
-                Background="#F2E6CE"
-                CornerRadius="14">
+        <Grid>
+            <!-- Top Drag Bar -->
+            <Border Height="48"
+                    VerticalAlignment="Top"
+                    Background="Transparent"
+                    MouseLeftButtonDown="TitleBar_MouseLeftButtonDown"/>
 
-            <StackPanel>
+            <!-- Top-Right Custom Minimize & Close Buttons -->
+            <StackPanel Orientation="Horizontal"
+                        HorizontalAlignment="Right"
+                        VerticalAlignment="Top"
+                        Margin="0,16,18,0"
+                        Panel.ZIndex="2">
 
-                <!-- Logo -->
-                <StackPanel HorizontalAlignment="Center"
-                            Margin="0,0,0,30">
-
-                    <TextBlock HorizontalAlignment="Center"
-                               FontSize="43"
-                               FontWeight="Bold">
-
-                        <Run Text="donut"
-                             Foreground="#9FA9F5"/>
-
-                        <Run Text="POS"
-                             Foreground="#171717"/>
-
-                    </TextBlock>
-
-                    <TextBlock Text="Point of Sale"
-                               FontSize="15"
-                               Foreground="#171717"
-                               HorizontalAlignment="Center"/>
-
-                </StackPanel>
-
-                <!-- Heading -->
-                <TextBlock
-                           FontSize="25"
-                           FontWeight="Bold"
-                           Foreground="#171717"
-                           HorizontalAlignment="Center"
-                           Margin="0,0,0,8"><Run Language="en-gb" Text="User"/><Run Text=" Login"/></TextBlock>
-
-                <TextBlock Text="Sign in to access your workspace"
-                           FontSize="13"
-                           Foreground="#665D53"
-                           HorizontalAlignment="Center"
-                           Margin="0,0,0,28"/>
-
-                <!-- Username -->
-                <TextBlock Text="Username"
-                           FontWeight="SemiBold"
-                           Foreground="#332A23"
-                           Margin="0,0,0,7"/>
-
-                <Border BorderBrush="#332A23"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Margin="0,0,0,20">
-
-                    <TextBox x:Name="UsernameTextBox"
-                             Style="{StaticResource InputStyle}"/>
-
-                </Border>
-
-                <!-- Password -->
-                <TextBlock Text="Password"
-                           FontWeight="SemiBold"
-                           Foreground="#332A23"
-                           Margin="0,0,0,7"/>
-
-                <Border BorderBrush="#332A23"
-                        BorderThickness="1"
-                        CornerRadius="6"
-                        Margin="0,0,0,26">
-
-                    <PasswordBox x:Name="PasswordInput"
-                                 Style="{StaticResource PasswordStyle}"/>
-
-                </Border>
-
-                <!-- Login button -->
-                <Button x:Name="LoginButton"
-                        Content="Login"
-                        Height="46"
-                        FontSize="16"
-                        FontWeight="SemiBold"
-                        Background="#9FA9F5"
-                        Foreground="#171717"
-                        BorderThickness="0"
-                        Cursor="Hand"
-                        Click="LoginButton_Click">
-
-                    <Button.Template>
-                        <ControlTemplate TargetType="Button">
-                            <Border Background="{TemplateBinding Background}"
-                                    CornerRadius="6">
-                                <ContentPresenter
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Center"/>
-                            </Border>
-                        </ControlTemplate>
-                    </Button.Template>
-
+                <!-- Minimize Button -->
+                <Button x:Name="MinimizeButton"
+                        Style="{StaticResource WindowControlButtonStyle}"
+                        Background="#B8C0F8"
+                        Margin="0,0,8,0"
+                        ToolTip="Minimize"
+                        Click="MinimizeButton_Click">
+                    <Path Data="M 0,0 L 10,0"
+                          Stroke="#2B231D"
+                          StrokeThickness="1.6"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"/>
                 </Button>
 
-                <!-- Error message -->
-                <TextBlock x:Name="ErrorMessage"
-                           Foreground="#B3261E"
-                           FontSize="13"
-                           TextAlignment="Center"
-                           TextWrapping="Wrap"
-                           Margin="0,14,0,0"/>
+                <!-- Close Button -->
+                <Button x:Name="CloseButton"
+                        Style="{StaticResource WindowControlButtonStyle}"
+                        Background="#C24740"
+                        ToolTip="Close"
+                        Click="CloseButton_Click">
+                    <Path Data="M 0,0 L 8,8 M 8,0 L 0,8"
+                          Stroke="#FFFFFF"
+                          StrokeThickness="1.6"
+                          StrokeStartLineCap="Round"
+                          StrokeEndLineCap="Round"/>
+                </Button>
 
             </StackPanel>
 
-        </Border>
+            <!-- Responsive Login Content -->
+            <Viewbox Stretch="Uniform"
+                     StretchDirection="DownOnly"
+                     Margin="36,56,36,32">
 
-    </Grid>
+                <Grid Width="360">
+                    <StackPanel>
+
+                        <!-- Circular User Icon Slot -->
+                        <Border Width="88"
+                                Height="88"
+                                CornerRadius="44"
+                                Background="#FAF4E8"
+                                BorderBrush="#2B231D"
+                                BorderThickness="1.4"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,18"
+                                ClipToBounds="True">
+                            <!-- Set Source="/Assets/your-user-icon.png" below -->
+                            <Image x:Name="UserAvatarImage"
+                                   Width="94"
+                                   Height="94"
+                                   Stretch="Uniform"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center"
+                                   RenderOptions.BitmapScalingMode="HighQuality" Source="/usercion.png"/>
+                        </Border>
+
+                        <!-- Business Name & Subtitle -->
+                        <StackPanel HorizontalAlignment="Center"
+                                    Margin="0,0,0,28">
+                            <TextBlock Text="{Binding BusinessName}"
+                                       HorizontalAlignment="Center"
+                                       FontSize="26"
+                                       FontWeight="Bold"
+                                       Foreground="#171717"
+                                       TextAlignment="Center"
+                                       TextWrapping="Wrap"/>
+
+                            <TextBlock Text="Point of Sale  •  Employee Login"
+                                       FontSize="13"
+                                       Foreground="#5A4E43"
+                                       HorizontalAlignment="Center"
+                                       Margin="0,4,0,0"/>
+                        </StackPanel>
+
+                        <!-- Username -->
+                        <TextBlock Text="Username"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#2B231D"
+                                   Margin="0,0,0,6"/>
+
+                        <Border Background="#F2E6CE"
+                                BorderBrush="#2B231D"
+                                BorderThickness="1.2"
+                                CornerRadius="6"
+                                Margin="0,0,0,16">
+                            <Grid>
+                                <TextBox x:Name="UsernameTextBox"
+                                         Style="{StaticResource InputStyle}"/>
+
+                                <TextBlock Text="Enter your username">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderTextStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding Text, ElementName=UsernameTextBox}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <!-- Password -->
+                        <TextBlock Text="Password"
+                                   FontSize="13"
+                                   FontWeight="SemiBold"
+                                   Foreground="#2B231D"
+                                   Margin="0,0,0,6"/>
+
+                        <Border Background="#F2E6CE"
+                                BorderBrush="#2B231D"
+                                BorderThickness="1.2"
+                                CornerRadius="6"
+                                Margin="0,0,0,24">
+                            <Grid>
+                                <PasswordBox x:Name="PasswordInput"
+                                             Style="{StaticResource PasswordStyle}"/>
+
+                                <TextBlock Text="Enter your password">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderTextStyle}">
+                                            <Style.Triggers>
+                                                <DataTrigger Binding="{Binding ElementName=PasswordInput, Path=Password}" Value="">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
+                            </Grid>
+                        </Border>
+
+                        <!-- Login Button -->
+                        <Button x:Name="LoginButton"
+                                Content="Login"
+                                Height="46"
+                                FontSize="15"
+                                FontWeight="SemiBold"
+                                Background="#9FA9F5"
+                                Foreground="#171717"
+                                BorderThickness="0"
+                                Cursor="Hand"
+                                Click="LoginButton_Click">
+                            <Button.Template>
+                                <ControlTemplate TargetType="Button">
+                                    <Border x:Name="ButtonBorder"
+                                            Background="{TemplateBinding Background}"
+                                            CornerRadius="6">
+                                        <ContentPresenter HorizontalAlignment="Center"
+                                                          VerticalAlignment="Center"/>
+                                    </Border>
+                                    <ControlTemplate.Triggers>
+                                        <Trigger Property="IsMouseOver" Value="True">
+                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#8B96EC"/>
+                                        </Trigger>
+                                        <Trigger Property="IsPressed" Value="True">
+                                            <Setter TargetName="ButtonBorder" Property="Background" Value="#7985DF"/>
+                                        </Trigger>
+                                    </ControlTemplate.Triggers>
+                                </ControlTemplate>
+                            </Button.Template>
+                        </Button>
+
+                        <!-- Error Message -->
+                        <TextBlock x:Name="ErrorMessage"
+                                   Foreground="#B3261E"
+                                   FontSize="13"
+                                   TextAlignment="Center"
+                                   TextWrapping="Wrap"
+                                   Margin="0,14,0,0"/>
+
+                    </StackPanel>
+                </Grid>
+
+            </Viewbox>
+        </Grid>
+
+    </Border>
 
 </Window>

@@ -1,16 +1,19 @@
 ﻿using DonutPos.Application.Interfaces;
 using DonutPos.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
+using DonutPos.Application.Services;
+
 
 namespace DonutPos.Infrastructure.Services
 {
     public class StartupAuthenticationService : IStartupAuthenticationService
     {
         private readonly PosDbContext _db;
-
-        public StartupAuthenticationService(PosDbContext db)
+        private readonly CurrentCompanyService _currentCompany;
+        public StartupAuthenticationService(PosDbContext db, CurrentCompanyService currentCompany)
         {
             _db = db;
+            _currentCompany = currentCompany;
         }
 
         public async Task<bool> HasValidCompanyLoginAsync()
@@ -39,9 +42,23 @@ namespace DonutPos.Infrastructure.Services
                 await ResetAllUsersLoginStatusAsync();
 
                 await _db.SaveChangesAsync();
+                
+                _currentCompany.Clear();
 
                 return false;
             }
+
+            var company = await _db.ServerLoginDtls
+                .AsNoTracking()
+                .FirstOrDefaultAsync();
+
+            if (company == null)
+            {
+                _currentCompany.Clear();
+                return false;
+            }
+
+            _currentCompany.SetCompany(company.BusinessName);
 
             return true;
         }

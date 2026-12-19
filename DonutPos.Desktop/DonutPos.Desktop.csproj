@@ -12,6 +12,7 @@
     <None Remove="appsettings.json" />
     <None Remove="logo.png" />
     <None Remove="sideimage.png" />
+    <None Remove="usercion.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -42,12 +43,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Images\" />
-  </ItemGroup>
-
-  <ItemGroup>
     <Resource Include="logo.png" />
     <Resource Include="sideimage.png" />
+    <Resource Include="usercion.png" />
   </ItemGroup>
 
 </Project>
