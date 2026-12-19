@@ -10,6 +10,7 @@
 
   <ItemGroup>
     <None Remove="appsettings.json" />
+    <None Remove="Controls\usercion.png" />
     <None Remove="logo.png" />
     <None Remove="sideimage.png" />
     <None Remove="usercion.png" />
@@ -43,6 +44,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <Resource Include="Controls\usercion.png" />
     <Resource Include="logo.png" />
     <Resource Include="sideimage.png" />
     <Resource Include="usercion.png" />

@@ -1,5 +1,7 @@
 ﻿
 using DonutPos.Application.Interfaces;
+using DonutPos.Application.Services;
+using DonutPos.Desktop.Controls;
 using DonutPos.Infrastructure.Data;
 using DonutPos.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
@@ -7,7 +9,6 @@ using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using System;
 using System.Windows;
-using DonutPos.Application.Services;
 
 namespace DonutPos.Desktop
 {
@@ -26,8 +27,8 @@ namespace DonutPos.Desktop
                 .Build();
 
             var services = new ServiceCollection();
-            services.AddSingleton<CurrentUserService>();
             services.AddSingleton(configuration);
+            services.AddSingleton<CurrentUserService>();
             services.AddSingleton<CurrentCompanyService>();
             services.AddDbContext<PosDbContext>(options =>
                 options.UseSqlServer(
@@ -43,6 +44,7 @@ namespace DonutPos.Desktop
             services.AddTransient<CompanyLoginWindow>();
             services.AddTransient<UserLoginWindow>();
             services.AddTransient<DashboardWindow>();
+            services.AddTransient<TopBar>();
 
             _serviceProvider = services.BuildServiceProvider();
 

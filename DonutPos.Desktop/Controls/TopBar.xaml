@@ -1,0 +1,106 @@
+﻿<UserControl x:Class="DonutPos.Desktop.Controls.TopBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             mc:Ignorable="d"
+             d:DesignHeight="76"
+             d:DesignWidth="1000"
+             MinHeight="76">
+
+    <Grid Margin="18,8" Background="White">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT -->
+        <StackPanel Grid.Column="0"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+
+            <Button Content="☰"
+                    Width="42"
+                    Height="42"
+                    FontSize="23"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="Button_Click"
+                    ToolTip="Toggle navigation"/>
+
+            <StackPanel VerticalAlignment="Center"
+                        Margin="12,0,0,0">
+
+                <TextBlock Text="{Binding BusinessName, FallbackValue='Store Name'}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="#FF7C86D2"/>
+
+                <TextBlock Text="POINT OF SALE SYSTEM"
+                           FontSize="10"
+                           FontWeight="Medium"
+                           Foreground="#FF0E0E0E"
+                           Margin="0,3,0,0"/>
+
+            </StackPanel>
+
+        </StackPanel>
+
+
+        <!-- MIDDLE -->
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+            <TextBlock Text="{Binding CurrentDate, FallbackValue='Date'}"
+                       FontSize="14"
+                       Foreground="#FF1D1D1D"
+                       VerticalAlignment="Center"/>
+
+            <TextBlock Text="{Binding CurrentTime, FallbackValue='Time'}"
+                       FontSize="12"
+                       Foreground="#FF1D1D1D"
+                       VerticalAlignment="Center"
+                       Margin="16,0,0,0"/>
+
+        </StackPanel>
+
+
+        <!-- RIGHT-->
+        <StackPanel Grid.Column="2"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center"
+                    Margin="15,0,0,0">
+
+            <TextBlock Text="{Binding Username, FallbackValue='User Name'}"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="Black"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0"/>
+
+            <Border Width="45"
+                    Height="45"
+                    Background="#E6E2D7"
+                    BorderBrush="#D0C5B5"
+                    BorderThickness="1"
+                    CornerRadius="50,50,50,50">
+
+                <Image Source="/Controls/usercion.png"
+                       Width="41"
+                       Height="41"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center"
+                       VerticalAlignment="Center"/>
+
+            </Border>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

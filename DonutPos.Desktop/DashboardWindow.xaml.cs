@@ -1,4 +1,5 @@
-﻿using System;
+﻿using DonutPos.Desktop.Controls;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -15,11 +16,15 @@ namespace DonutPos.Desktop
     /// <summary>
     /// Interaction logic for DashboardWindow.xaml
     /// </summary>
+     using DonutPos.Desktop.Controls;
+
     public partial class DashboardWindow : Window
     {
-        public DashboardWindow()
+        public DashboardWindow(TopBar topBar)
         {
             InitializeComponent();
+            TopBarHost.Content = topBar;
+
         }
     }
 }

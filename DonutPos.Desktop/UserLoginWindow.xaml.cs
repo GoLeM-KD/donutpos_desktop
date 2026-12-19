@@ -1,25 +1,25 @@
 ﻿
 using DonutPos.Application.Interfaces;
 using DonutPos.Application.Services;
+using Microsoft.Extensions.DependencyInjection;
 using System.Windows;
 using System.Windows.Input;
 namespace DonutPos.Desktop;
 
 public partial class UserLoginWindow : Window
 {
+    private readonly IServiceProvider _serviceProvider;
     private readonly IUserLoginService _userLoginService;
     private readonly CurrentUserService _currentUser;
     private readonly CurrentCompanyService _currentCompany;
-    private readonly DashboardWindow _dashboardWindow;
-    public UserLoginWindow(IUserLoginService userLoginService, CurrentUserService currentUser, CurrentCompanyService currentCompany, DashboardWindow dashboardWindow)
+    public UserLoginWindow(IUserLoginService userLoginService, CurrentUserService currentUser, CurrentCompanyService currentCompany, IServiceProvider serviceProvider)
     {
         InitializeComponent();
         _userLoginService = userLoginService;
         _currentUser = currentUser;
         _currentCompany = currentCompany;
         DataContext = _currentCompany;
-
-        _dashboardWindow = dashboardWindow;
+        _serviceProvider = serviceProvider;
     }
 
 
@@ -70,13 +70,21 @@ public partial class UserLoginWindow : Window
             {
 
                 _currentUser.SetCurrentUser(result);
+
+              
+
                 MessageBox.Show(
                     $"Welcome, {result.Username}!",
                     "Login Successful",
                     MessageBoxButton.OK,
                     MessageBoxImage.Information);
 
-                _dashboardWindow.Show();
+                var dashboardWindow =
+      _serviceProvider.GetRequiredService<DashboardWindow>();
+
+                System.Windows.Application.Current.MainWindow = dashboardWindow;
+                dashboardWindow.Show();
+
                 this.Close();
 
             }
