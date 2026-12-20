@@ -86,7 +86,6 @@
                             </StackPanel>
 
                         </Border>
-
                     </DataTemplate>
 
                 </ItemsControl.ItemTemplate>
