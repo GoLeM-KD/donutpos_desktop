@@ -7,6 +7,8 @@ using System.Windows.Input;
 namespace DonutPos.Desktop;
 
 using DonutPos.Desktop.Views;
+using System.Windows.Controls;
+
 public partial class UserLoginWindow : Window
 {
     private readonly IServiceProvider _serviceProvider;
@@ -43,6 +45,107 @@ public partial class UserLoginWindow : Window
     }
 
 
+
+
+
+
+
+    private bool isUpdatingPassword = false;
+
+    //  password change - hidden
+    private void PasswordInput_PasswordChanged(object sender, RoutedEventArgs e)
+    {
+        if (isUpdatingPassword) return;
+
+        PasswordPlaceholder.Visibility =
+            string.IsNullOrEmpty(PasswordInput.Password)
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        isUpdatingPassword = true;
+        VisiblePasswordInput.Text = PasswordInput.Password;
+        isUpdatingPassword = false;
+    }
+
+    // password change - visible
+    private void VisiblePasswordInput_TextChanged(object sender, TextChangedEventArgs e)
+    {
+        if (isUpdatingPassword) return;
+
+        PasswordPlaceholder.Visibility =
+            string.IsNullOrEmpty(VisiblePasswordInput.Text)
+            ? Visibility.Visible
+            : Visibility.Collapsed;
+
+        isUpdatingPassword = true;
+        PasswordInput.Password = VisiblePasswordInput.Text;
+        isUpdatingPassword = false;
+    }
+
+    // show hide password
+    private void TogglePasswordButton_Click(object sender, RoutedEventArgs e)
+    {
+        if (PasswordInput.Visibility == Visibility.Visible)
+        {
+            VisiblePasswordInput.Text = PasswordInput.Password;
+
+            PasswordInput.Visibility = Visibility.Collapsed;
+            VisiblePasswordInput.Visibility = Visibility.Visible;
+
+            TogglePasswordButton.Content = "Hide";
+
+            VisiblePasswordInput.Focus();
+            VisiblePasswordInput.CaretIndex = VisiblePasswordInput.Text.Length;
+        }
+        else
+        {
+            PasswordInput.Password = VisiblePasswordInput.Text;
+
+            VisiblePasswordInput.Visibility = Visibility.Collapsed;
+            PasswordInput.Visibility = Visibility.Visible;
+
+            TogglePasswordButton.Content = "Show";
+
+            PasswordInput.Focus();
+        }
+    }
+
+
+    // enter key nav
+    private void UsernameTextBox_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            e.Handled = true;
+            PasswordInput.Focus();
+        }
+    }
+
+    private void PasswordInput_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            e.Handled = true;
+            LoginButton.RaiseEvent(
+                new RoutedEventArgs(
+                    System.Windows.Controls.Primitives.ButtonBase.ClickEvent
+                )
+            );
+        }
+    }
+
+    private void VisiblePasswordInput_KeyDown(object sender, KeyEventArgs e)
+    {
+        if (e.Key == Key.Enter)
+        {
+            e.Handled = true;
+            LoginButton.RaiseEvent(
+                new RoutedEventArgs(
+                    System.Windows.Controls.Primitives.ButtonBase.ClickEvent
+                )
+            );
+        }
+    }
 
     private async void LoginButton_Click(object sender, RoutedEventArgs e)
     {

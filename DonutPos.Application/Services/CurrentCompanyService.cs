@@ -1,9 +1,27 @@
 ﻿
+using System.ComponentModel;
+using System.Runtime.CompilerServices;
+
 namespace DonutPos.Application.Services;
 
-public class CurrentCompanyService
+public class CurrentCompanyService : INotifyPropertyChanged
 {
-    public string? BusinessName { get; private set; }
+    private string? _businessName;
+
+    public string? BusinessName
+    {
+        get => _businessName;
+        private set
+        {
+            if (_businessName == value)
+                return;
+
+            _businessName = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public event PropertyChangedEventHandler? PropertyChanged;
 
     public void SetCompany(string businessName)
     {
@@ -13,5 +31,13 @@ public class CurrentCompanyService
     public void Clear()
     {
         BusinessName = null;
+    }
+
+    private void OnPropertyChanged(
+        [CallerMemberName] string? propertyName = null)
+    {
+        PropertyChanged?.Invoke(
+            this,
+            new PropertyChangedEventArgs(propertyName));
     }
 }

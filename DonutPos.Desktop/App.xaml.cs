@@ -31,6 +31,7 @@ namespace DonutPos.Desktop
             services.AddSingleton(configuration);
             services.AddSingleton<CurrentUserService>();
             services.AddSingleton<CurrentCompanyService>();
+            services.AddTransient<ISessionRefreshService, SessionRefreshService>();
             services.AddDbContext<PosDbContext>(options =>
                 options.UseSqlServer(
                     configuration.GetConnectionString("PosDatabase")

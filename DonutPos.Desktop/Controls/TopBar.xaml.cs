@@ -11,13 +11,8 @@ namespace DonutPos.Desktop.Controls
 {
     public partial class TopBar : UserControl, INotifyPropertyChanged
     {
-
-
         private readonly CurrentUserService _currentUser;
-
         private readonly CurrentCompanyService _currentCompany;
-
-
         private readonly DispatcherTimer _timer;
 
         private string _currentDate = "";
@@ -32,6 +27,8 @@ namespace DonutPos.Desktop.Controls
             get => _currentDate;
             set
             {
+                if (_currentDate == value) return;
+
                 _currentDate = value;
                 OnPropertyChanged();
             }
@@ -42,6 +39,8 @@ namespace DonutPos.Desktop.Controls
             get => _currentTime;
             set
             {
+                if (_currentTime == value) return;
+
                 _currentTime = value;
                 OnPropertyChanged();
             }
@@ -65,7 +64,10 @@ namespace DonutPos.Desktop.Controls
 
             _currentUser = currentUser;
             _currentCompany = currentCompany;
-          
+
+            _currentUser.PropertyChanged += CurrentUser_PropertyChanged;
+            _currentCompany.PropertyChanged += CurrentCompany_PropertyChanged;
+
             _timer = new DispatcherTimer
             {
                 Interval = TimeSpan.FromSeconds(1)
@@ -74,7 +76,29 @@ namespace DonutPos.Desktop.Controls
             _timer.Tick += Timer_Tick;
             _timer.Start();
 
+            UpdateDateTime();
+
             DataContext = this;
+        }
+
+        private void CurrentUser_PropertyChanged(
+            object? sender,
+            PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(CurrentUserService.Username))
+            {
+                OnPropertyChanged(nameof(Username));
+            }
+        }
+
+        private void CurrentCompany_PropertyChanged(
+            object? sender,
+            PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(CurrentCompanyService.BusinessName))
+            {
+                OnPropertyChanged(nameof(BusinessName));
+            }
         }
 
         private void Timer_Tick(object? sender, EventArgs e)

@@ -45,7 +45,7 @@
 
                 <ItemsControl.ItemsPanel>
                     <ItemsPanelTemplate>
-                        <UniformGrid Columns="4" />
+                        <UniformGrid Columns="8" />
                     </ItemsPanelTemplate>
                 </ItemsControl.ItemsPanel>
 
@@ -86,6 +86,7 @@
                             </StackPanel>
 
                         </Border>
+
                     </DataTemplate>
 
                 </ItemsControl.ItemTemplate>

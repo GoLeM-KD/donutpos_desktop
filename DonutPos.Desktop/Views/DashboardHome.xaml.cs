@@ -2,12 +2,15 @@
 using DonutPos.Application.Services;
 using DonutPos.Desktop.Models;
 using System.Collections.ObjectModel;
+using System.ComponentModel;
 using System.Windows.Controls;
 
 namespace DonutPos.Desktop.Views
 {
     public partial class DashboardHome : UserControl
     {
+        private readonly CurrentUserService _currentUser;
+
         public ObservableCollection<DashboardModule> Modules { get; }
             = new();
 
@@ -15,32 +18,58 @@ namespace DonutPos.Desktop.Views
         {
             InitializeComponent();
 
-            LoadModules(currentUser);
+            _currentUser = currentUser;
 
             DataContext = this;
+
+            _currentUser.PropertyChanged += CurrentUser_PropertyChanged;
+
+            LoadModules();
         }
 
-        private void LoadModules(CurrentUserService user)
+        private void CurrentUser_PropertyChanged(
+            object? sender,
+            PropertyChangedEventArgs e)
         {
-            if (user.Invo)
+            switch (e.PropertyName)
+            {
+                case nameof(CurrentUserService.Invo):
+                case nameof(CurrentUserService.Grn):
+                case nameof(CurrentUserService.SettleCredits):
+                case nameof(CurrentUserService.AddCus):
+                case nameof(CurrentUserService.AddSup):
+                case nameof(CurrentUserService.AddItem):
+                case nameof(CurrentUserService.ChangeItem):
+                case nameof(CurrentUserService.HandleUsers):
+
+                    LoadModules();
+                    break;
+            }
+        }
+
+        private void LoadModules()
+        {
+            Modules.Clear();
+
+            if (_currentUser.Invo)
                 AddModule("Invoice", "Billing POS", "▣", "Invoice");
 
-            if (user.Grn)
+            if (_currentUser.Grn)
                 AddModule("GRN", "Receive stock", "▤", "GRN");
 
-            if (user.SettleCredits)
+            if (_currentUser.SettleCredits)
                 AddModule("Credits", "Settlements", "◷", "Credits");
 
-            if (user.AddCus)
+            if (_currentUser.AddCus)
                 AddModule("Customers", "Directory", "♙", "Customers");
 
-            if (user.AddSup)
+            if (_currentUser.AddSup)
                 AddModule("Suppliers", "Vendors", "♧", "Suppliers");
 
-            if (user.AddItem || user.ChangeItem)
+            if (_currentUser.AddItem || _currentUser.ChangeItem)
                 AddModule("Items", "Inventory", "▦", "Items");
 
-            if (user.HandleUsers)
+            if (_currentUser.HandleUsers)
                 AddModule("Settings", "User management", "⚙", "Settings");
         }
 
