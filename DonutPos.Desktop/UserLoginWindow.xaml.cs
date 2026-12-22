@@ -198,9 +198,9 @@ public partial class UserLoginWindow : Window
                     ?? "Login failed.";
             }
         }
-        catch (Exception)
+        catch (Exception err)
         {
-            ErrorMessage.Text = "An unexpected error occurred.";
+            ErrorMessage.Text = $"An unexpected error occurred: {err.Message}";
         }
         finally
         {

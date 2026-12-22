@@ -3,6 +3,7 @@ using DonutPos.Application.Services;
 using DonutPos.Desktop.Models;
 using System.Collections.ObjectModel;
 using System.ComponentModel;
+using System.Windows;
 using System.Windows.Controls;
 
 namespace DonutPos.Desktop.Views
@@ -10,7 +11,7 @@ namespace DonutPos.Desktop.Views
     public partial class DashboardHome : UserControl
     {
         private readonly CurrentUserService _currentUser;
-
+        public event Action<string>? ModuleSelected;
         public ObservableCollection<DashboardModule> Modules { get; }
             = new();
 
@@ -46,6 +47,19 @@ namespace DonutPos.Desktop.Views
                     break;
             }
         }
+
+
+        private void ModuleButton_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is Button button &&
+                button.Tag is string pageKey)
+            {
+                ModuleSelected?.Invoke(pageKey);
+            }
+        }
+
+
+
 
         private void LoadModules()
         {

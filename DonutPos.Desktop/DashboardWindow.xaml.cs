@@ -25,16 +25,47 @@ namespace DonutPos.Desktop
     {
 
         private readonly ISessionRefreshService _sessionRefreshService;
+        private readonly DashboardHome _dashboardHome;
+        private readonly InventoryView _inventoryView;
 
 
-
-        public DashboardWindow(TopBar topBar, DashboardHome dashboardHome, ISessionRefreshService sessionRefreshService)
+        public DashboardWindow(
+        TopBar topBar,
+        DashboardHome dashboardHome,
+        InventoryView inventoryView,
+        ISessionRefreshService sessionRefreshService)
         {
             InitializeComponent();
+
             TopBarHost.Content = topBar;
-            Workspace.Children.Add(dashboardHome);
+
+            _dashboardHome = dashboardHome;
+            _inventoryView = inventoryView;
             _sessionRefreshService = sessionRefreshService;
+
+            _dashboardHome.ModuleSelected += DashboardHome_ModuleSelected;
+
+            Workspace.Children.Add(_dashboardHome);
         }
+
+
+        private void DashboardHome_ModuleSelected(string pageKey)
+        {
+            Workspace.Children.Clear();
+
+            switch (pageKey)
+            {
+                case "Items":
+                    Workspace.Children.Add(_inventoryView);
+                    break;
+
+                default:
+                    Workspace.Children.Add(_dashboardHome);
+                    break;
+            }
+        }
+
+
 
         //ctrl+r to refresh data
         private async void Window_KeyDown(object sender, KeyEventArgs e)

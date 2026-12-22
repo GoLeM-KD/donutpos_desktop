@@ -32,6 +32,7 @@ namespace DonutPos.Desktop
             services.AddSingleton<CurrentUserService>();
             services.AddSingleton<CurrentCompanyService>();
             services.AddTransient<ISessionRefreshService, SessionRefreshService>();
+            services.AddScoped<IInventoryService, InventoryService>();
             services.AddDbContext<PosDbContext>(options =>
                 options.UseSqlServer(
                     configuration.GetConnectionString("PosDatabase")
@@ -47,6 +48,7 @@ namespace DonutPos.Desktop
             services.AddTransient<UserLoginWindow>();
             services.AddTransient<DashboardWindow>();
             services.AddTransient<DashboardHome>();
+            services.AddTransient<InventoryView>();
             services.AddTransient<TopBar>();
 
             _serviceProvider = services.BuildServiceProvider();

@@ -8,7 +8,7 @@
              d:DesignWidth="1000"
              MinHeight="76">
 
-    <Grid Margin="18,8" Background="White">
+    <Grid Background="White">
 
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="Auto"/>

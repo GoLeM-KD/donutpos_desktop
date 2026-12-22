@@ -352,7 +352,7 @@ public partial class PosDbContext : DbContext
                 .HasMaxLength(8)
                 .IsUnicode(false)
                 .HasDefaultValue("CAT00000")
-                .HasColumnName("category");
+                .HasColumnName("cateID");
             entity.Property(e => e.CreatedAt)
                 .HasDefaultValueSql("(getdate())")
                 .HasColumnName("createdAT");

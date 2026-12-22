@@ -53,39 +53,46 @@
 
                     <DataTemplate>
 
-                        <Border Background="#FFFFFF"
-            CornerRadius="10"
-            Margin="0,0,18,18"
-            Padding="16"
-            Height="145"
-            MaxHeight="145"
-            BorderBrush="#E6E2D7"
-            BorderThickness="1">
+                        <Button Tag="{Binding PageKey}"
+            Click="ModuleButton_Click"
+            Background="Transparent"
+            BorderThickness="0"
+            Padding="0"
+            Cursor="Hand">
 
-                            <StackPanel VerticalAlignment="Center"
-                    HorizontalAlignment="Center">
+                            <Border Background="#FFFFFF"
+                CornerRadius="10"
+                Margin="0,0,18,18"
+                Padding="16"
+                Height="145"
+                MaxHeight="145"
+                BorderBrush="#E6E2D7"
+                BorderThickness="1">
 
-                                <TextBlock Text="{Binding Icon}"
-                       FontSize="28"
-                       Foreground="#525DB1"
-                       HorizontalAlignment="Center"
-                       Margin="0,0,0,12"/>
+                                <StackPanel VerticalAlignment="Center"
+                        HorizontalAlignment="Center">
 
-                                <TextBlock Text="{Binding Title}"
-                       FontSize="17"
-                       FontWeight="Bold"
-                       Foreground="#05081F"
-                       HorizontalAlignment="Center"/>
+                                    <TextBlock Text="{Binding Icon}"
+                           FontSize="28"
+                           Foreground="#525DB1"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,12"/>
 
-                                <TextBlock Text="{Binding Description}"
-                       FontSize="12"
-                       Foreground="#191B25"
-                       HorizontalAlignment="Center"
-                       Margin="0,5,0,0"/>
+                                    <TextBlock Text="{Binding Title}"
+                           FontSize="17"
+                           FontWeight="Bold"
+                           Foreground="#05081F"
+                           HorizontalAlignment="Center"/>
 
-                            </StackPanel>
+                                    <TextBlock Text="{Binding Description}"
+                           FontSize="12"
+                           Foreground="#191B25"
+                           HorizontalAlignment="Center"
+                           Margin="0,5,0,0"/>
 
-                        </Border>
+                                </StackPanel>
+                            </Border>
+                        </Button>
 
                     </DataTemplate>
 

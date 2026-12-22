@@ -241,10 +241,11 @@
 
                                 <!-- Placeholder -->
                                 <TextBlock x:Name="PasswordPlaceholder"
-                   Grid.Column="0"
-                   Text="Enter your password"
-                   Style="{StaticResource PlaceholderTextStyle}"
-                   IsHitTestVisible="False"/>
+           Grid.Column="0"
+           Text="Enter your password"
+           Style="{StaticResource PlaceholderTextStyle}"
+           IsHitTestVisible="False"
+           Visibility="Visible"/>
 
                                 <!-- Show / Hide -->
                                 <Button x:Name="TogglePasswordButton"
