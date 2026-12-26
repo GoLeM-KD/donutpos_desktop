@@ -12,6 +12,7 @@ public class InventoryItemDto
     public decimal SellPrice { get; set; }
     public decimal Qty { get; set; }
 
+    public string Barcode { get; set; } = "";
     public bool ActiveStatus { get; set; }
 
     public string Category { get; set; } = "";

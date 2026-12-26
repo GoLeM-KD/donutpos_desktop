@@ -10,7 +10,7 @@
 
 
     <Grid Background="#F8F5FB">
-        <Grid Margin="35,30">
+        <Grid Margin="0,30,1,30">
 
             <Grid.RowDefinitions>
                 <RowDefinition Height="Auto"/>

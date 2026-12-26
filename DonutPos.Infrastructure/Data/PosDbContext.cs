@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 
 namespace DonutPos.Infrastructure.Data;
 
-
 public partial class PosDbContext : DbContext
 {
     public PosDbContext(DbContextOptions<PosDbContext> options)
@@ -41,6 +40,34 @@ public partial class PosDbContext : DbContext
 
     public virtual DbSet<UserMst> UserMsts { get; set; }
 
+    public virtual DbSet<X> Xes { get; set; }
+
+    public virtual DbSet<XCategoryMst> XCategoryMsts { get; set; }
+
+    public virtual DbSet<XCusCreditDtl> XCusCreditDtls { get; set; }
+
+    public virtual DbSet<XCusCreditTrn> XCusCreditTrns { get; set; }
+
+    public virtual DbSet<XCustomerMst> XCustomerMsts { get; set; }
+
+    public virtual DbSet<XGoodReceiveDtl> XGoodReceiveDtls { get; set; }
+
+    public virtual DbSet<XGoodReceiveHdr> XGoodReceiveHdrs { get; set; }
+
+    public virtual DbSet<XInvoiceDtl> XInvoiceDtls { get; set; }
+
+    public virtual DbSet<XInvoiceHdr> XInvoiceHdrs { get; set; }
+
+    public virtual DbSet<XItemMst> XItemMsts { get; set; }
+
+    public virtual DbSet<XSupCreditDtl> XSupCreditDtls { get; set; }
+
+    public virtual DbSet<XSupCreditTrn> XSupCreditTrns { get; set; }
+
+    public virtual DbSet<XSupplierMst> XSupplierMsts { get; set; }
+
+    public virtual DbSet<XUserMst> XUserMsts { get; set; }
+
     public virtual DbSet<Z> Zs { get; set; }
 
     public virtual DbSet<ZRepoDailyProfit> ZRepoDailyProfits { get; set; }
@@ -53,14 +80,15 @@ public partial class PosDbContext : DbContext
 
     public virtual DbSet<ZRepoSalesOfItem> ZRepoSalesOfItems { get; set; }
 
+    public virtual DbSet<ZTempItem> ZTempItems { get; set; }
+
     public DbSet<CompanyLoginStatus> CompanyLoginStatuses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
         modelBuilder.Entity<CompanyLoginStatus>().HasNoKey();
-
-        modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
         modelBuilder.Entity<CategoryMst>(entity =>
         {
@@ -345,10 +373,14 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.ActiveStatus)
                 .HasDefaultValue(true)
                 .HasColumnName("activeStatus");
+            entity.Property(e => e.Barcode)
+                .HasMaxLength(255)
+                .HasDefaultValue("")
+                .HasColumnName("barcode");
             entity.Property(e => e.BuyPrice)
                 .HasColumnType("money")
                 .HasColumnName("buyPrice");
-            entity.Property(e => e.Category)
+            entity.Property(e => e.CateId)
                 .HasMaxLength(8)
                 .IsUnicode(false)
                 .HasDefaultValue("CAT00000")
@@ -360,6 +392,7 @@ public partial class PosDbContext : DbContext
                 .HasMaxLength(8)
                 .IsUnicode(false)
                 .HasColumnName("createdBY");
+            entity.Property(e => e.IsWeighted).HasColumnName("isWeighted");
             entity.Property(e => e.ItemName)
                 .HasMaxLength(255)
                 .IsUnicode(false)
@@ -530,15 +563,467 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.ViewRepo).HasColumnName("viewRepo");
         });
 
+        modelBuilder.Entity<X>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("X________________________________________");
+
+            entity.Property(e => e.Id).HasColumnName("id");
+        });
+
+        modelBuilder.Entity<XCategoryMst>(entity =>
+        {
+            entity.HasKey(e => e.CateId).HasName("PK__X_CATEGO__A88B4DC4B6D1C60A");
+
+            entity.ToTable("X_CATEGORY_MST");
+
+            entity.Property(e => e.CateId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("cateID");
+            entity.Property(e => e.CateDesc)
+                .HasDefaultValue("No Description")
+                .HasColumnType("text")
+                .HasColumnName("cateDesc");
+            entity.Property(e => e.CateName)
+                .HasMaxLength(255)
+                .HasColumnName("cateName");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("createdAT");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("createdBY");
+            entity.Property(e => e.IsActive)
+                .HasDefaultValue(true)
+                .HasColumnName("isActive");
+        });
+
+        modelBuilder.Entity<XCusCreditDtl>(entity =>
+        {
+            entity.HasKey(e => new { e.CreditId, e.InvId }).HasName("PK__X_CUS_CR__1AA9C5E1AFCB0222");
+
+            entity.ToTable("X_CUS_CREDIT_DTL");
+
+            entity.Property(e => e.CreditId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("creditID");
+            entity.Property(e => e.InvId)
+                .HasMaxLength(32)
+                .IsUnicode(false)
+                .HasColumnName("invID");
+            entity.Property(e => e.BalanceAmount)
+                .HasColumnType("money")
+                .HasColumnName("balanceAmount");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("createdAT");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("createdBY");
+            entity.Property(e => e.TotalAmount)
+                .HasColumnType("money")
+                .HasColumnName("totalAmount");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("updatedAT");
+        });
+
+        modelBuilder.Entity<XCusCreditTrn>(entity =>
+        {
+            entity.HasKey(e => e.SettleId).HasName("PK__X_CUS_CR__258A3642EC3D9454");
+
+            entity.ToTable("X_CUS_CREDIT_TRN");
+
+            entity.Property(e => e.SettleId)
+                .HasMaxLength(32)
+                .IsUnicode(false)
+                .HasColumnName("settleID");
+            entity.Property(e => e.CreditId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("creditID");
+            entity.Property(e => e.PaidAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("paidAT");
+            entity.Property(e => e.PaidBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("paidBY");
+            entity.Property(e => e.PayType)
+                .HasMaxLength(2)
+                .IsUnicode(false)
+                .HasDefaultValue("CS")
+                .HasColumnName("payType");
+            entity.Property(e => e.SettleAmount)
+                .HasColumnType("money")
+                .HasColumnName("settleAmount");
+        });
+
+        modelBuilder.Entity<XCustomerMst>(entity =>
+        {
+            entity.HasKey(e => e.CusId).HasName("PK__X_CUSTOM__BA9897D35B9B5C2A");
+
+            entity.ToTable("X_CUSTOMER_MST");
+
+            entity.Property(e => e.CusId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("cusID");
+            entity.Property(e => e.AddressLine01)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("addressLine01");
+            entity.Property(e => e.AddressLine02)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("addressLine02");
+            entity.Property(e => e.AddressLine03)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("addressLine03");
+            entity.Property(e => e.ContactNo)
+                .HasMaxLength(15)
+                .IsUnicode(false)
+                .HasColumnName("contactNO");
+            entity.Property(e => e.CusName)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("cusName");
+            entity.Property(e => e.Email)
+                .HasColumnType("text")
+                .HasColumnName("email");
+        });
+
+        modelBuilder.Entity<XGoodReceiveDtl>(entity =>
+        {
+            entity.HasKey(e => new { e.GrnId, e.ItemId }).HasName("PK__X_GOOD_R__AB033E1C15FB9EAD");
+
+            entity.ToTable("X_GOOD_RECEIVE_DTL");
+
+            entity.Property(e => e.GrnId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("grnID");
+            entity.Property(e => e.ItemId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("itemID");
+            entity.Property(e => e.PricePerUnit)
+                .HasColumnType("money")
+                .HasColumnName("pricePerUnit");
+            entity.Property(e => e.Qty).HasColumnName("qty");
+            entity.Property(e => e.TotalPrice)
+                .HasComputedColumnSql("([qty]*[pricePerUnit])", true)
+                .HasColumnType("money")
+                .HasColumnName("totalPrice");
+        });
+
+        modelBuilder.Entity<XGoodReceiveHdr>(entity =>
+        {
+            entity.HasKey(e => e.GrnId).HasName("PK__X_GOOD_R__1E692C989B0D1EAB");
+
+            entity.ToTable("X_GOOD_RECEIVE_HDR");
+
+            entity.Property(e => e.GrnId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("grnID");
+            entity.Property(e => e.Balance)
+                .HasColumnType("money")
+                .HasColumnName("balance");
+            entity.Property(e => e.GrnDate)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("grnDate");
+            entity.Property(e => e.ItemCount).HasColumnName("itemCount");
+            entity.Property(e => e.PayType)
+                .HasMaxLength(2)
+                .IsUnicode(false)
+                .HasDefaultValue("CS")
+                .HasColumnName("payType");
+            entity.Property(e => e.PlacedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("placedBY");
+            entity.Property(e => e.Ref)
+                .HasMaxLength(50)
+                .IsUnicode(false)
+                .HasColumnName("ref");
+            entity.Property(e => e.SupId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("supID");
+            entity.Property(e => e.TotalAmount)
+                .HasColumnType("money")
+                .HasColumnName("totalAmount");
+            entity.Property(e => e.TotalPaid)
+                .HasColumnType("money")
+                .HasColumnName("totalPaid");
+        });
+
+        modelBuilder.Entity<XInvoiceDtl>(entity =>
+        {
+            entity.HasKey(e => new { e.InvId, e.ItemId }).HasName("PK__X_INVOIC__A55847A49A432A55");
+
+            entity.ToTable("X_INVOICE_DTL");
+
+            entity.Property(e => e.InvId)
+                .HasMaxLength(32)
+                .IsUnicode(false)
+                .HasColumnName("invID");
+            entity.Property(e => e.ItemId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("itemID");
+            entity.Property(e => e.CostPerUnit)
+                .HasColumnType("money")
+                .HasColumnName("costPerUnit");
+            entity.Property(e => e.Qty)
+                .HasColumnType("decimal(12, 3)")
+                .HasColumnName("qty");
+            entity.Property(e => e.TotalAmount)
+                .HasComputedColumnSql("(CONVERT([money],[unitPrice]*[qty]))", true)
+                .HasColumnType("money")
+                .HasColumnName("totalAmount");
+            entity.Property(e => e.UnitPrice)
+                .HasColumnType("money")
+                .HasColumnName("unitPrice");
+        });
+
+        modelBuilder.Entity<XInvoiceHdr>(entity =>
+        {
+            entity.HasKey(e => e.InvId).HasName("PK__X_INVOIC__10325520C91A9923");
+
+            entity.ToTable("X_INVOICE_HDR");
+
+            entity.Property(e => e.InvId)
+                .HasMaxLength(32)
+                .IsUnicode(false)
+                .HasColumnName("invID");
+            entity.Property(e => e.BalanceAmount)
+                .HasColumnType("money")
+                .HasColumnName("balanceAmount");
+            entity.Property(e => e.CusId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("cusID");
+            entity.Property(e => e.Disount)
+                .HasDefaultValue(0.00m)
+                .HasColumnType("decimal(10, 2)")
+                .HasColumnName("disount");
+            entity.Property(e => e.ItemCount).HasColumnName("itemCount");
+            entity.Property(e => e.PayType)
+                .HasMaxLength(2)
+                .IsUnicode(false)
+                .HasDefaultValue("CS")
+                .HasColumnName("payType");
+            entity.Property(e => e.PlacedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("placedAT");
+            entity.Property(e => e.PlacedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("placedBY");
+            entity.Property(e => e.Ref)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("ref");
+            entity.Property(e => e.TotalAmount)
+                .HasColumnType("money")
+                .HasColumnName("totalAmount");
+            entity.Property(e => e.TotalPaid)
+                .HasColumnType("money")
+                .HasColumnName("totalPaid");
+        });
+
+        modelBuilder.Entity<XItemMst>(entity =>
+        {
+            entity.HasKey(e => e.ItemId).HasName("PK__X_ITEM_M__56A1284AFEE90D41");
+
+            entity.ToTable("X_ITEM_MST");
+
+            entity.Property(e => e.ItemId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("itemID");
+            entity.Property(e => e.ActiveStatus)
+                .HasDefaultValue(true)
+                .HasColumnName("activeStatus");
+            entity.Property(e => e.Barcode)
+                .HasMaxLength(255)
+                .HasDefaultValue("")
+                .HasColumnName("barcode");
+            entity.Property(e => e.BuyPrice)
+                .HasColumnType("money")
+                .HasColumnName("buyPrice");
+            entity.Property(e => e.CateId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasDefaultValue("CAT00000")
+                .HasColumnName("cateID");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("createdAT");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("createdBY");
+            entity.Property(e => e.IsWeighted).HasColumnName("isWeighted");
+            entity.Property(e => e.ItemName)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("itemName");
+            entity.Property(e => e.Qty)
+                .HasColumnType("decimal(12, 3)")
+                .HasColumnName("qty");
+            entity.Property(e => e.SellPrice)
+                .HasColumnType("money")
+                .HasColumnName("sellPrice");
+            entity.Property(e => e.SinName)
+                .HasMaxLength(255)
+                .HasColumnName("sinName");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("updatedAT");
+        });
+
+        modelBuilder.Entity<XSupCreditDtl>(entity =>
+        {
+            entity.HasKey(e => new { e.CreditId, e.GrnId }).HasName("PK__X_SUP_CR__9A4C727AE94997B6");
+
+            entity.ToTable("X_SUP_CREDIT_DTL");
+
+            entity.Property(e => e.CreditId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("creditID");
+            entity.Property(e => e.GrnId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("grnID");
+            entity.Property(e => e.BalanceAmount)
+                .HasColumnType("money")
+                .HasColumnName("balanceAmount");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("createdAT");
+            entity.Property(e => e.CreatedBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("createdBY");
+            entity.Property(e => e.TotalAmount)
+                .HasColumnType("money")
+                .HasColumnName("totalAmount");
+            entity.Property(e => e.UpdatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("updatedAT");
+        });
+
+        modelBuilder.Entity<XSupCreditTrn>(entity =>
+        {
+            entity.HasKey(e => e.SettleId).HasName("PK__X_SUP_CR__258A3642CB0576B4");
+
+            entity.ToTable("X_SUP_CREDIT_TRN");
+
+            entity.Property(e => e.SettleId)
+                .HasMaxLength(32)
+                .IsUnicode(false)
+                .HasColumnName("settleID");
+            entity.Property(e => e.CreditId)
+                .HasMaxLength(16)
+                .IsUnicode(false)
+                .HasColumnName("creditID");
+            entity.Property(e => e.PaidAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("paidAT");
+            entity.Property(e => e.PaidBy)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("paidBY");
+            entity.Property(e => e.PayType)
+                .HasMaxLength(2)
+                .IsUnicode(false)
+                .HasDefaultValue("CS")
+                .HasColumnName("payType");
+            entity.Property(e => e.SettleAmount)
+                .HasColumnType("money")
+                .HasColumnName("settleAmount");
+        });
+
+        modelBuilder.Entity<XSupplierMst>(entity =>
+        {
+            entity.HasKey(e => e.SupId).HasName("PK__X_SUPPLI__B4F221924C490890");
+
+            entity.ToTable("X_SUPPLIER_MST");
+
+            entity.Property(e => e.SupId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("supID");
+            entity.Property(e => e.ContactNo)
+                .HasMaxLength(15)
+                .IsUnicode(false)
+                .HasColumnName("contactNO");
+            entity.Property(e => e.SupAddress)
+                .HasColumnType("text")
+                .HasColumnName("supAddress");
+            entity.Property(e => e.SupName)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("supName");
+        });
+
+        modelBuilder.Entity<XUserMst>(entity =>
+        {
+            entity.HasKey(e => e.UserId).HasName("PK__X_USER_M__CB9A1CDF4287A71F");
+
+            entity.ToTable("X_USER_MST");
+
+            entity.HasIndex(e => e.Username, "UQ__X_USER_M__F3DBC572DD1E3867").IsUnique();
+
+            entity.Property(e => e.UserId)
+                .HasMaxLength(8)
+                .IsUnicode(false)
+                .HasColumnName("userID");
+            entity.Property(e => e.ActiveStatus)
+                .HasDefaultValue(true)
+                .HasColumnName("activeStatus");
+            entity.Property(e => e.AddCus).HasColumnName("addCus");
+            entity.Property(e => e.AddItem).HasColumnName("addItem");
+            entity.Property(e => e.AddSup).HasColumnName("addSup");
+            entity.Property(e => e.ChangeItem).HasColumnName("changeItem");
+            entity.Property(e => e.CreatedAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("createdAT");
+            entity.Property(e => e.Grn).HasColumnName("grn");
+            entity.Property(e => e.HandleUsers).HasColumnName("handleUsers");
+            entity.Property(e => e.Invo).HasColumnName("invo");
+            entity.Property(e => e.IsLogged).HasColumnName("isLogged");
+            entity.Property(e => e.Password)
+                .HasColumnType("text")
+                .HasColumnName("password");
+            entity.Property(e => e.SettleCredits).HasColumnName("settleCredits");
+            entity.Property(e => e.UpdateAt)
+                .HasDefaultValueSql("(getdate())")
+                .HasColumnName("updateAT");
+            entity.Property(e => e.Username)
+                .HasMaxLength(255)
+                .IsUnicode(false)
+                .HasColumnName("username");
+            entity.Property(e => e.ViewRepos).HasColumnName("viewRepos");
+        });
+
         modelBuilder.Entity<Z>(entity =>
         {
             entity
                 .HasNoKey()
                 .ToTable("Z________________________________________");
 
-            entity.Property(e => e.Col1)
-                .HasMaxLength(50)
-                .HasColumnName("col1");
+            entity.Property(e => e.Id).HasColumnName("id");
         });
 
         modelBuilder.Entity<ZRepoDailyProfit>(entity =>
@@ -661,6 +1146,43 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.TotalAmount)
                 .HasColumnType("money")
                 .HasColumnName("totalAmount");
+        });
+
+        modelBuilder.Entity<ZTempItem>(entity =>
+        {
+            entity
+                .HasNoKey()
+                .ToTable("Z_TEMP_ITEM");
+
+            entity.Property(e => e.Column1)
+                .HasMaxLength(50)
+                .HasColumnName("column1");
+            entity.Property(e => e.Column10).HasColumnName("column10");
+            entity.Property(e => e.Column11)
+                .HasMaxLength(50)
+                .HasColumnName("column11");
+            entity.Property(e => e.Column12)
+                .HasMaxLength(50)
+                .HasColumnName("column12");
+            entity.Property(e => e.Column13).HasColumnName("column13");
+            entity.Property(e => e.Column2)
+                .HasMaxLength(50)
+                .HasColumnName("column2");
+            entity.Property(e => e.Column3)
+                .HasMaxLength(50)
+                .HasColumnName("column3");
+            entity.Property(e => e.Column4).HasColumnName("column4");
+            entity.Property(e => e.Column5).HasColumnName("column5");
+            entity.Property(e => e.Column6).HasColumnName("column6");
+            entity.Property(e => e.Column7)
+                .HasMaxLength(50)
+                .HasColumnName("column7");
+            entity.Property(e => e.Column8)
+                .HasMaxLength(50)
+                .HasColumnName("column8");
+            entity.Property(e => e.Column9)
+                .HasMaxLength(50)
+                .HasColumnName("column9");
         });
 
         OnModelCreatingPartial(modelBuilder);

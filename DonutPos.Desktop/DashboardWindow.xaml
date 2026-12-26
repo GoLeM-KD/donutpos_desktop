@@ -27,7 +27,7 @@
         <!-- Dashboard Workspace -->
         <Grid x:Name="Workspace"
               Grid.Row="1"
-              Background="#F8F5FB">
+              Background="#F8F5FB" Margin="30,0,32,0">
 
         </Grid>
 

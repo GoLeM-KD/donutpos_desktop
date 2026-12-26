@@ -42,6 +42,8 @@ namespace DonutPos.Desktop
 
             services.AddScoped<IUserLoginService, UserLoginService>();
 
+            services.AddScoped<IProductService, ProductService>();
+
             services.AddScoped<IStartupAuthenticationService, StartupAuthenticationService>();
 
             services.AddTransient<CompanyLoginWindow>();

@@ -5,5 +5,5 @@ namespace DonutPos.Infrastructure.Entities;
 
 public partial class Z
 {
-    public byte[]? Col1 { get; set; }
+    public int Id { get; set; }
 }

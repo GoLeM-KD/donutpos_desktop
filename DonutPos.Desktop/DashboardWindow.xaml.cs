@@ -19,6 +19,7 @@ namespace DonutPos.Desktop
     /// </summary>
      using DonutPos.Desktop.Controls;
     using DonutPos.Desktop.Views;
+    using DonutPos.Infrastructure.Services;
     using System.Diagnostics;
 
     public partial class DashboardWindow : Window
@@ -27,13 +28,14 @@ namespace DonutPos.Desktop
         private readonly ISessionRefreshService _sessionRefreshService;
         private readonly DashboardHome _dashboardHome;
         private readonly InventoryView _inventoryView;
-
+    
 
         public DashboardWindow(
         TopBar topBar,
         DashboardHome dashboardHome,
         InventoryView inventoryView,
-        ISessionRefreshService sessionRefreshService)
+        ISessionRefreshService sessionRefreshService
+         )
         {
             InitializeComponent();
 
