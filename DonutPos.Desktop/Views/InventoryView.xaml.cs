@@ -1,17 +1,18 @@
 ﻿
+using DonutPos.Application.DTOs;
 using DonutPos.Application.Enums;
 using DonutPos.Application.Interfaces;
-using DonutPos.Application.DTOs;
 using DonutPos.Application.Services;
-
+using Microsoft.Data.SqlClient;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Globalization;
 using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Media.Animation;
-using System.Diagnostics;
 
 namespace DonutPos.Desktop.Views;
 
@@ -308,11 +309,29 @@ public partial class InventoryView : UserControl
         }
         catch (Exception ex)
         {
-            MessageBox.Show(
-                $"Unable to add product.\n",
-                "Product Error",
-                MessageBoxButton.OK,
-                MessageBoxImage.Error);
+            var sqlException = ex switch
+            {
+                SqlException sqlEx => sqlEx,
+                DbUpdateException { InnerException: SqlException sqlEx } => sqlEx,
+                _ => ex.InnerException as SqlException
+            };
+
+            if (sqlException?.Number == 2601 || sqlException?.Number == 2627)
+            {
+                MessageBox.Show(
+                    "This barcode is already assigned to another product.",
+                    "Duplicate Barcode",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Warning);
+            }
+            else
+            {
+                MessageBox.Show(
+                    "Unable to add product. Please try again.",
+                    "Product Error",
+                    MessageBoxButton.OK,
+                    MessageBoxImage.Error);
+            }
 
             Debug.WriteLine($"Error adding product: {ex}");
         }

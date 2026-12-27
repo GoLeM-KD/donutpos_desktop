@@ -80,19 +80,18 @@ public partial class PosDbContext : DbContext
 
     public virtual DbSet<ZRepoSalesOfItem> ZRepoSalesOfItems { get; set; }
 
-    public virtual DbSet<ZTempItem> ZTempItems { get; set; }
-
     public DbSet<CompanyLoginStatus> CompanyLoginStatuses { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
+        
         modelBuilder.UseCollation("SQL_Latin1_General_CP1_CI_AS");
 
         modelBuilder.Entity<CompanyLoginStatus>().HasNoKey();
 
         modelBuilder.Entity<CategoryMst>(entity =>
         {
-            entity.HasKey(e => e.CateId).HasName("PK__CATEGORY__A88B4DC494E7244D");
+            entity.HasKey(e => e.CateId).HasName("PK__CATEGORY__A88B4DC44A405200");
 
             entity.ToTable("CATEGORY_MST");
 
@@ -366,6 +365,10 @@ public partial class PosDbContext : DbContext
 
             entity.ToTable("ITEM_MST");
 
+            entity.HasIndex(e => e.Barcode, "UQ_ITEM_MST_BARCODE")
+                .IsUnique()
+                .HasFilter("([barcode] IS NOT NULL)");
+
             entity.Property(e => e.ItemId)
                 .HasMaxLength(8)
                 .IsUnicode(false)
@@ -375,7 +378,6 @@ public partial class PosDbContext : DbContext
                 .HasColumnName("activeStatus");
             entity.Property(e => e.Barcode)
                 .HasMaxLength(255)
-                .HasDefaultValue("")
                 .HasColumnName("barcode");
             entity.Property(e => e.BuyPrice)
                 .HasColumnType("money")
@@ -413,7 +415,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<ServerLoginDtl>(entity =>
         {
-            entity.HasKey(e => e.Jwt);
+            entity.HasKey(e => e.Jwt).HasName("PK__SERVER_L__DC90BDBDC9CB80DC");
 
             entity.ToTable("SERVER_LOGIN_DTL");
 
@@ -421,7 +423,7 @@ public partial class PosDbContext : DbContext
                 .HasMaxLength(2048)
                 .HasColumnName("jwt");
             entity.Property(e => e.Address)
-                .HasDefaultValue("No-Address")
+                .HasDefaultValue("No-Contact")
                 .HasColumnType("text")
                 .HasColumnName("address");
             entity.Property(e => e.BusinessName)
@@ -429,12 +431,13 @@ public partial class PosDbContext : DbContext
                 .HasColumnType("text")
                 .HasColumnName("businessName");
             entity.Property(e => e.ContactNo)
-                .HasDefaultValue("No-contact")
+                .HasDefaultValue("No-Name")
                 .HasColumnType("text")
                 .HasColumnName("contactNO");
-            entity.Property(e => e.ExpireAt)
-                .HasPrecision(3)
-                .HasColumnName("expireAT");
+            entity.Property(e => e.ExpireAt).HasColumnName("expireAT");
+            entity.Property(e => e.Jwt2)
+                .HasColumnType("text")
+                .HasColumnName("jwt2");
         });
 
         modelBuilder.Entity<SupCreditDtl>(entity =>
@@ -574,7 +577,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XCategoryMst>(entity =>
         {
-            entity.HasKey(e => e.CateId).HasName("PK__X_CATEGO__A88B4DC4B6D1C60A");
+            entity.HasKey(e => e.CateId).HasName("PK__X_CATEGO__A88B4DC4C682AC45");
 
             entity.ToTable("X_CATEGORY_MST");
 
@@ -603,7 +606,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XCusCreditDtl>(entity =>
         {
-            entity.HasKey(e => new { e.CreditId, e.InvId }).HasName("PK__X_CUS_CR__1AA9C5E1AFCB0222");
+            entity.HasKey(e => new { e.CreditId, e.InvId }).HasName("PK__X_CUS_CR__1AA9C5E1BB23ABBF");
 
             entity.ToTable("X_CUS_CREDIT_DTL");
 
@@ -635,7 +638,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XCusCreditTrn>(entity =>
         {
-            entity.HasKey(e => e.SettleId).HasName("PK__X_CUS_CR__258A3642EC3D9454");
+            entity.HasKey(e => e.SettleId).HasName("PK__X_CUS_CR__258A3642DB86477B");
 
             entity.ToTable("X_CUS_CREDIT_TRN");
 
@@ -666,7 +669,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XCustomerMst>(entity =>
         {
-            entity.HasKey(e => e.CusId).HasName("PK__X_CUSTOM__BA9897D35B9B5C2A");
+            entity.HasKey(e => e.CusId).HasName("PK__X_CUSTOM__BA9897D316EFF2B4");
 
             entity.ToTable("X_CUSTOMER_MST");
 
@@ -701,7 +704,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XGoodReceiveDtl>(entity =>
         {
-            entity.HasKey(e => new { e.GrnId, e.ItemId }).HasName("PK__X_GOOD_R__AB033E1C15FB9EAD");
+            entity.HasKey(e => new { e.GrnId, e.ItemId }).HasName("PK__X_GOOD_R__AB033E1CCADE87A7");
 
             entity.ToTable("X_GOOD_RECEIVE_DTL");
 
@@ -725,7 +728,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XGoodReceiveHdr>(entity =>
         {
-            entity.HasKey(e => e.GrnId).HasName("PK__X_GOOD_R__1E692C989B0D1EAB");
+            entity.HasKey(e => e.GrnId).HasName("PK__X_GOOD_R__1E692C98668AB64D");
 
             entity.ToTable("X_GOOD_RECEIVE_HDR");
 
@@ -767,7 +770,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XInvoiceDtl>(entity =>
         {
-            entity.HasKey(e => new { e.InvId, e.ItemId }).HasName("PK__X_INVOIC__A55847A49A432A55");
+            entity.HasKey(e => new { e.InvId, e.ItemId }).HasName("PK__X_INVOIC__A55847A4401D5F9E");
 
             entity.ToTable("X_INVOICE_DTL");
 
@@ -796,7 +799,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XInvoiceHdr>(entity =>
         {
-            entity.HasKey(e => e.InvId).HasName("PK__X_INVOIC__10325520C91A9923");
+            entity.HasKey(e => e.InvId).HasName("PK__X_INVOIC__1032552096C89D96");
 
             entity.ToTable("X_INVOICE_HDR");
 
@@ -842,9 +845,13 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XItemMst>(entity =>
         {
-            entity.HasKey(e => e.ItemId).HasName("PK__X_ITEM_M__56A1284AFEE90D41");
+            entity.HasKey(e => e.ItemId).HasName("PK__X_ITEM_M__56A1284A174DA767");
 
             entity.ToTable("X_ITEM_MST");
+
+            entity.HasIndex(e => e.Barcode, "UQ_ITEM_MST_BARCODE")
+                .IsUnique()
+                .HasFilter("([barcode] IS NOT NULL)");
 
             entity.Property(e => e.ItemId)
                 .HasMaxLength(8)
@@ -855,7 +862,6 @@ public partial class PosDbContext : DbContext
                 .HasColumnName("activeStatus");
             entity.Property(e => e.Barcode)
                 .HasMaxLength(255)
-                .HasDefaultValue("")
                 .HasColumnName("barcode");
             entity.Property(e => e.BuyPrice)
                 .HasColumnType("money")
@@ -893,7 +899,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XSupCreditDtl>(entity =>
         {
-            entity.HasKey(e => new { e.CreditId, e.GrnId }).HasName("PK__X_SUP_CR__9A4C727AE94997B6");
+            entity.HasKey(e => new { e.CreditId, e.GrnId }).HasName("PK__X_SUP_CR__9A4C727AEB9B4E02");
 
             entity.ToTable("X_SUP_CREDIT_DTL");
 
@@ -925,7 +931,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XSupCreditTrn>(entity =>
         {
-            entity.HasKey(e => e.SettleId).HasName("PK__X_SUP_CR__258A3642CB0576B4");
+            entity.HasKey(e => e.SettleId).HasName("PK__X_SUP_CR__258A3642DFCA1DC0");
 
             entity.ToTable("X_SUP_CREDIT_TRN");
 
@@ -956,7 +962,7 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XSupplierMst>(entity =>
         {
-            entity.HasKey(e => e.SupId).HasName("PK__X_SUPPLI__B4F221924C490890");
+            entity.HasKey(e => e.SupId).HasName("PK__X_SUPPLI__B4F22192510B4247");
 
             entity.ToTable("X_SUPPLIER_MST");
 
@@ -979,11 +985,11 @@ public partial class PosDbContext : DbContext
 
         modelBuilder.Entity<XUserMst>(entity =>
         {
-            entity.HasKey(e => e.UserId).HasName("PK__X_USER_M__CB9A1CDF4287A71F");
+            entity.HasKey(e => e.UserId).HasName("PK__X_USER_M__CB9A1CDF6C169DDA");
 
             entity.ToTable("X_USER_MST");
 
-            entity.HasIndex(e => e.Username, "UQ__X_USER_M__F3DBC572DD1E3867").IsUnique();
+            entity.HasIndex(e => e.Username, "UQ__X_USER_M__F3DBC572F33F216A").IsUnique();
 
             entity.Property(e => e.UserId)
                 .HasMaxLength(8)
@@ -1146,43 +1152,6 @@ public partial class PosDbContext : DbContext
             entity.Property(e => e.TotalAmount)
                 .HasColumnType("money")
                 .HasColumnName("totalAmount");
-        });
-
-        modelBuilder.Entity<ZTempItem>(entity =>
-        {
-            entity
-                .HasNoKey()
-                .ToTable("Z_TEMP_ITEM");
-
-            entity.Property(e => e.Column1)
-                .HasMaxLength(50)
-                .HasColumnName("column1");
-            entity.Property(e => e.Column10).HasColumnName("column10");
-            entity.Property(e => e.Column11)
-                .HasMaxLength(50)
-                .HasColumnName("column11");
-            entity.Property(e => e.Column12)
-                .HasMaxLength(50)
-                .HasColumnName("column12");
-            entity.Property(e => e.Column13).HasColumnName("column13");
-            entity.Property(e => e.Column2)
-                .HasMaxLength(50)
-                .HasColumnName("column2");
-            entity.Property(e => e.Column3)
-                .HasMaxLength(50)
-                .HasColumnName("column3");
-            entity.Property(e => e.Column4).HasColumnName("column4");
-            entity.Property(e => e.Column5).HasColumnName("column5");
-            entity.Property(e => e.Column6).HasColumnName("column6");
-            entity.Property(e => e.Column7)
-                .HasMaxLength(50)
-                .HasColumnName("column7");
-            entity.Property(e => e.Column8)
-                .HasMaxLength(50)
-                .HasColumnName("column8");
-            entity.Property(e => e.Column9)
-                .HasMaxLength(50)
-                .HasColumnName("column9");
         });
 
         OnModelCreatingPartial(modelBuilder);

@@ -28,7 +28,9 @@ namespace DonutPos.Infrastructure.Services
                             ) >= expireAT
                             THEN 1
                             ELSE 0
-                        END AS isExpired
+                        END AS isExpired,
+                        expireAT,
+                        jwt2
                     FROM SERVER_LOGIN_DTL
                 ")
                 .ToListAsync();
@@ -39,6 +41,26 @@ namespace DonutPos.Infrastructure.Services
             if (companyRecords.First().IsExpired == 1)
             {
 
+                await ResetAllUsersLoginStatusAsync();
+
+                await _db.SaveChangesAsync();
+                
+                _currentCompany.Clear();
+
+                return false;
+            }
+
+            // VERIFYING THE EXPIRY DATE USING BCRYPT
+            /*
+                Im doing this because users can
+                change their system date and time to bypass the expiry date check.
+             */
+            var isExpireDateValid = BCrypt.Net.BCrypt.Verify(
+                companyRecords.First().ExpireAT.ToString(),
+                companyRecords.First().Jwt2);
+
+            if(!isExpireDateValid)
+            {
                 await ResetAllUsersLoginStatusAsync();
 
                 await _db.SaveChangesAsync();

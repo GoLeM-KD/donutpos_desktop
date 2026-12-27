@@ -27,7 +27,7 @@ public partial class ItemMst
 
     public string CateId { get; set; } = null!;
 
-    public string? Barcode { get; set; }
-
     public bool IsWeighted { get; set; }
+
+    public string? Barcode { get; set; }
 }

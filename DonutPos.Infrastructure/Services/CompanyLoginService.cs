@@ -91,7 +91,7 @@ public class CompanyLoginService : ICompanyLoginService
 
             var details = apiResult.Details;
 
-            DateTime expiryDate = details.ExpiresAt.UtcDateTime.Date;
+            DateOnly expiryDate = DateOnly.FromDateTime(details.ExpiresAt.UtcDateTime);
 
             await using var transaction =
                 await _db.Database.BeginTransactionAsync();
@@ -108,7 +108,8 @@ public class CompanyLoginService : ICompanyLoginService
                 BusinessName = details.BusinessName,
                 ContactNo = details.ContactNo ?? "No-contact",
                 Address = details.Address ?? "No-Address",
-                ExpireAt = expiryDate
+                ExpireAt = expiryDate,
+                Jwt2 = BCrypt.Net.BCrypt.HashPassword(expiryDate.ToString())
             };
 
             _db.ServerLoginDtls.Add(companyLogin);
@@ -125,7 +126,7 @@ public class CompanyLoginService : ICompanyLoginService
                 BusinessName = details.BusinessName,
                 ContactNo = details.ContactNo,
                 Address = details.Address,
-                ExpireAt = expiryDate
+                ExpireAt = expiryDate,
             };
         }
         catch (HttpRequestException)

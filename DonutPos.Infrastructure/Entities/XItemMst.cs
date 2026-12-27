@@ -27,7 +27,7 @@ public partial class XItemMst
 
     public bool ActiveStatus { get; set; }
 
-    public string? Barcode { get; set; }
-
     public bool IsWeighted { get; set; }
+
+    public string? Barcode { get; set; }
 }

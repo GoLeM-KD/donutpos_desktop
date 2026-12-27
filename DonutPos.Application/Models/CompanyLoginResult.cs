@@ -14,5 +14,5 @@ public class CompanyLoginResult
 
     public string? Token { get; set; }
 
-    public DateTime? ExpireAt { get; set; }
+    public DateOnly? ExpireAt { get; set; }
 }
