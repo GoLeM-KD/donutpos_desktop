@@ -1,5 +1,8 @@
 ﻿
 using DonutPos.Application.Interfaces;
+using DonutPos.Application.Services;
+using DonutPos.Desktop.Controls;
+using DonutPos.Desktop.Views;
 using DonutPos.Infrastructure.Data;
 using DonutPos.Infrastructure.Services;
 using Microsoft.EntityFrameworkCore;
@@ -25,9 +28,11 @@ namespace DonutPos.Desktop
                 .Build();
 
             var services = new ServiceCollection();
-
             services.AddSingleton(configuration);
-
+            services.AddSingleton<CurrentUserService>();
+            services.AddSingleton<CurrentCompanyService>();
+            services.AddTransient<ISessionRefreshService, SessionRefreshService>();
+            services.AddScoped<IInventoryService, InventoryService>();
             services.AddDbContext<PosDbContext>(options =>
                 options.UseSqlServer(
                     configuration.GetConnectionString("PosDatabase")
@@ -37,10 +42,16 @@ namespace DonutPos.Desktop
 
             services.AddScoped<IUserLoginService, UserLoginService>();
 
+            services.AddScoped<IProductService, ProductService>();
+
             services.AddScoped<IStartupAuthenticationService, StartupAuthenticationService>();
 
             services.AddTransient<CompanyLoginWindow>();
             services.AddTransient<UserLoginWindow>();
+            services.AddTransient<DashboardWindow>();
+            services.AddTransient<DashboardHome>();
+            services.AddTransient<InventoryView>();
+            services.AddTransient<TopBar>();
 
             _serviceProvider = services.BuildServiceProvider();
 

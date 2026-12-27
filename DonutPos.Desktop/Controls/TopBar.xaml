@@ -1,0 +1,133 @@
+﻿<UserControl x:Class="DonutPos.Desktop.Controls.TopBar"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:iconPacks="http://metro.mahapps.com/winfx/xaml/iconpacks"
+             mc:Ignorable="d"
+             d:DesignHeight="76"
+             d:DesignWidth="1000"
+             MinHeight="76" Background="White">
+
+    <Grid Margin="20,0,20,0">
+
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="Auto"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="Auto"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- LEFT -->
+        <StackPanel Grid.Column="0"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center">
+
+            <Button Content="☰"
+                    Width="42"
+                    Height="42"
+                    FontSize="23"
+                    Background="Transparent"
+                    BorderThickness="0"
+                    Cursor="Hand"
+                    Click="Button_Click"
+                    ToolTip="Toggle navigation" Foreground="#FF161A3A"/>
+
+            <StackPanel VerticalAlignment="Center"
+                        Margin="12,0,0,0">
+
+                <TextBlock Text="{Binding BusinessName, FallbackValue=Store Name}"
+                           FontSize="18"
+                           FontWeight="Bold"
+                           Foreground="#FF5A67C7"/>
+
+                <TextBlock Text="POINT OF SALE SYSTEM"
+                           FontSize="10"
+                           FontWeight="Medium"
+                           Foreground="#FF0E0E0E"
+                           Margin="0,3,0,0"/>
+
+            </StackPanel>
+
+        </StackPanel>
+
+
+        <!-- MIDDLE -->
+        <StackPanel Grid.Column="1"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+
+
+
+            <StackPanel Orientation="Horizontal"
+                VerticalAlignment="Center" Margin="0,0,20,0">
+
+                <iconPacks:PackIconMaterial
+            Kind="Calendar"
+            Width="18"
+            Height="18"
+            Margin="0,0,8,0"/>
+
+
+
+
+                <TextBlock Text="{Binding CurrentDate, FallbackValue='Date'}"
+                       FontSize="14"
+                       Foreground="#FF1D1D1D"
+                       VerticalAlignment="Center" FontWeight="Bold"/>
+
+            </StackPanel>
+            <StackPanel Orientation="Horizontal"
+     >
+                <iconPacks:PackIconMaterial
+  Kind="ClockTimeTwelveOutline"
+  Width="18"
+  Height="18" RenderTransformOrigin="0.5,0.5">
+                    <iconPacks:PackIconMaterial.RenderTransform>
+                        <TransformGroup>
+                            <ScaleTransform/>
+                            <SkewTransform AngleY="0.477"/>
+                            <RotateTransform/>
+                            <TranslateTransform Y="0.075"/>
+                        </TransformGroup>
+                    </iconPacks:PackIconMaterial.RenderTransform>
+                </iconPacks:PackIconMaterial>
+                <TextBlock Text="{Binding CurrentTime, FallbackValue=Time}"
+                       FontSize="14"
+                       Foreground="#FF1D1D1D"
+                       FontWeight="Bold" Margin="5,0,0,0"/>
+            </StackPanel>
+        </StackPanel>
+
+
+        <!-- RIGHT-->
+        <StackPanel Grid.Column="2"
+                    Orientation="Horizontal"
+                    VerticalAlignment="Center"
+                    Margin="15,0,0,0">
+
+            <TextBlock Text="{Binding Username, FallbackValue='User Name'}"
+                       FontSize="16"
+                       FontWeight="SemiBold"
+                       Foreground="Black"
+                       VerticalAlignment="Center"
+                       Margin="0,0,12,0"/>
+
+            <Border Width="36"
+                    Height="36"
+                    Background="#FFC9BAEC"
+                    BorderBrush="#FFE6D6EF"
+                    BorderThickness="1"
+                    CornerRadius="50,50,50,50">
+                <iconPacks:PackIconMaterial
+                Kind="Account"
+                Width="15"
+                Height="15" VerticalAlignment="Center" HorizontalAlignment="Center"
+            />
+            </Border>
+
+        </StackPanel>
+
+    </Grid>
+
+</UserControl>

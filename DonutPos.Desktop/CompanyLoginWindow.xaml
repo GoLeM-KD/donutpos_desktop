@@ -132,6 +132,7 @@
                                     Margin="0,0,0,16">
                                 <Grid>
                                     <TextBox x:Name="UsernameTextBox"
+                                             KeyDown="UsernameTextBox_KeyDown"
                                              Style="{StaticResource InputStyle}"/>
 
                                     <TextBlock Text="Username">
@@ -156,6 +157,7 @@
                                     Margin="0,0,0,16">
                                 <Grid>
                                     <TextBox x:Name="BusinessTextBox"
+                                             KeyDown="BusinessTextBox_KeyDown"
                                              Style="{StaticResource InputStyle}"/>
 
                                     <TextBlock Text="Business Name">
@@ -173,28 +175,56 @@
                             </Border>
 
                             <!-- Password -->
-                            <Border Background="#F2E6CE"
-                                    BorderBrush="#2B231D"
-                                    BorderThickness="1.2"
-                                    CornerRadius="6"
-                                    Margin="0,0,0,20">
-                                <Grid>
-                                    <PasswordBox x:Name="PasswordInput"
-                                                 Style="{StaticResource PasswordStyle}"/>
 
-                                    <TextBlock Text="Password">
-                                        <TextBlock.Style>
-                                            <Style TargetType="TextBlock" BasedOn="{StaticResource PlaceholderTextStyle}">
-                                                <Style.Triggers>
-                                                    <DataTrigger Binding="{Binding ElementName=PasswordInput, Path=Password}" Value="">
-                                                        <Setter Property="Visibility" Value="Visible"/>
-                                                    </DataTrigger>
-                                                </Style.Triggers>
-                                            </Style>
-                                        </TextBlock.Style>
-                                    </TextBlock>
+                            <!-- Password -->
+                            <Border Background="#F2E6CE"
+                                BorderBrush="#2B231D"
+                                BorderThickness="1.2"
+                                CornerRadius="6"
+                                Margin="0,0,0,20">
+
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="65"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Hidden password -->
+                                    <PasswordBox x:Name="PasswordInput"
+                     Grid.Column="0"
+                     Style="{StaticResource PasswordStyle}"
+                     PasswordChanged="PasswordInput_PasswordChanged"
+                     KeyDown="PasswordInput_KeyDown"/>
+
+                                    <!-- Visible password -->
+                                    <TextBox x:Name="VisiblePasswordInput"
+                 Grid.Column="0"
+                 Style="{StaticResource InputStyle}"
+                 Visibility="Collapsed"
+                 TextChanged="VisiblePasswordInput_TextChanged"
+                 KeyDown="VisiblePasswordInput_KeyDown"/>
+
+                                    <!-- Placeholder -->
+                                    <TextBlock x:Name="PasswordPlaceholder"
+                   Grid.Column="0"
+                   Text="Password"
+                   Style="{StaticResource PlaceholderTextStyle}"
+                   IsHitTestVisible="False"/>
+
+                                    <!-- Show / Hide button -->
+                                    <Button x:Name="TogglePasswordButton"
+                Grid.Column="1"
+                Content="Show"
+                Background="Transparent"
+                BorderThickness="0"
+                Foreground="#2B231D"
+                FontSize="12"
+                FontWeight="SemiBold"
+                Cursor="Hand"
+                Click="TogglePasswordButton_Click"/>
                                 </Grid>
                             </Border>
+
 
                             <!-- Login Button -->
                             <Button x:Name="LoginButton"

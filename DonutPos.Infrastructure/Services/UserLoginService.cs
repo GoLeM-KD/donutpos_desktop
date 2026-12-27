@@ -57,11 +57,22 @@ public class UserLoginService : IUserLoginService
 
         await _db.SaveChangesAsync();
 
+
         return new UserLoginResult
         {
             Success = true,
             UserId = user.UserId,
-            Username = user.Username
+            Username = user.Username,
+
+            Invo = user.Invo,
+            Grn = user.Grn,
+            AddItem = user.AddItem,
+            ChangeItem = user.ChangeItem,
+            AddCus = user.AddCus,
+            AddSup = user.AddSup,
+            SettleCredits = user.SettleCredits,
+            HandleUsers = user.HandleUsers
         };
+
     }
 }

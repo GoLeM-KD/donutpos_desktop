@@ -10,8 +10,11 @@
 
   <ItemGroup>
     <None Remove="appsettings.json" />
+    <None Remove="Controls\R.png" />
+    <None Remove="Controls\usercion.png" />
     <None Remove="logo.png" />
     <None Remove="sideimage.png" />
+    <None Remove="usercion.png" />
   </ItemGroup>
 
   <ItemGroup>
@@ -22,6 +25,8 @@
 
   <ItemGroup>
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
+    <PackageReference Include="MahApps.Metro.IconPacks" Version="6.2.1" />
+    <PackageReference Include="MahApps.Metro.IconPacks.Material" Version="6.2.1" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.0">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
@@ -42,12 +47,11 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Images\" />
-  </ItemGroup>
-
-  <ItemGroup>
+    <Resource Include="Controls\R.png" />
+    <Resource Include="Controls\usercion.png" />
     <Resource Include="logo.png" />
     <Resource Include="sideimage.png" />
+    <Resource Include="usercion.png" />
   </ItemGroup>
 
 </Project>
